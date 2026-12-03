@@ -1,0 +1,4 @@
+.git
+.vscode
+target
+infrastructure/docker/.env
