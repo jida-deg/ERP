@@ -8,6 +8,10 @@ import com.erp.hrm.department.dto.DepartmentResponse;
 import com.erp.hrm.department.dto.DepartmentSearchCriteria;
 import com.erp.hrm.department.entity.Department;
 import com.erp.hrm.department.entity.DepartmentStatus;
+import com.erp.hrm.department.kafka.event.DepartmentCreatedEvent;
+import com.erp.hrm.department.kafka.event.DepartmentDeletedEvent;
+import com.erp.hrm.department.kafka.event.DepartmentUpdatedEvent;
+import com.erp.hrm.department.kafka.producer.DepartmentEventProducer;
 import com.erp.hrm.department.mapper.DepartmentMapper;
 import com.erp.hrm.department.repository.DepartmentRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +30,7 @@ public class DepartmentServiceImpl implements DepartmentService {
 
     private final DepartmentRepository departmentRepository;
     private final DepartmentMapper departmentMapper;
+    private final DepartmentEventProducer departmentEventProducer;
 
     // Create department
     @Override
@@ -46,6 +51,10 @@ public class DepartmentServiceImpl implements DepartmentService {
 
         Department savedDepartment =
                 departmentRepository.save(department);
+
+        departmentEventProducer.publishDepartmentCreated(
+                DepartmentCreatedEvent.from(savedDepartment)
+        );
 
         return departmentMapper.toResponse(savedDepartment);
     }
@@ -151,6 +160,10 @@ public class DepartmentServiceImpl implements DepartmentService {
         Department updatedDepartment =
                 departmentRepository.save(department);
 
+        departmentEventProducer.publishDepartmentUpdated(
+                DepartmentUpdatedEvent.from(updatedDepartment)
+        );
+
         return departmentMapper.toResponse(updatedDepartment);
     }
 
@@ -171,6 +184,10 @@ public class DepartmentServiceImpl implements DepartmentService {
         Department updatedDepartment =
                 departmentRepository.save(department);
 
+        departmentEventProducer.publishDepartmentUpdated(
+                DepartmentUpdatedEvent.from(updatedDepartment)
+        );
+
         return departmentMapper.toResponse(updatedDepartment);
     }
 
@@ -185,6 +202,10 @@ public class DepartmentServiceImpl implements DepartmentService {
                     "Cannot delete a department that has child departments"
             );
         }
+
+        departmentEventProducer.publishDepartmentDeleted(
+                DepartmentDeletedEvent.from(department)
+        );
 
         departmentRepository.delete(department);
     }
