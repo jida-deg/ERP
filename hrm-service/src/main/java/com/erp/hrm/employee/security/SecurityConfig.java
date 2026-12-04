@@ -10,28 +10,26 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-
-// import org.springframework.security.oauth2.jwt.JwtDecoder;
-// import org.springframework.security.oauth2.jwt.JwtDecoders;
+import org.springframework.core.convert.converter.Converter;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
-
 import org.springframework.security.web.SecurityFilterChain;
-
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
-
-    // @Value("${security.jwt.issuer-uri}")
-    // private String issuerUri;
-
     @Value("${app.cors.allowed-origins}")
     private String allowedOrigins;
 
@@ -54,7 +52,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
 
                         // Public welcome and health endpoints
-                        .requestMatchers("/", "/actuator/health").permitAll()
+                        .requestMatchers("/", "/actuator/health", "/actuator/health/**").permitAll()
 
                         // Employee read access
                         .requestMatchers(HttpMethod.GET, "/api/v1/employees/**")
@@ -93,27 +91,39 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Configure JWT validation
-    // @Bean
-    // public JwtDecoder jwtDecoder() {
-    //     return JwtDecoders.fromIssuerLocation(issuerUri);
-    // }
-
-    // Read roles from the JWT claim named "roles"
+    // Read realm roles from Keycloak's realm_access claim and preserve scope authorities.
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
-
-        JwtGrantedAuthoritiesConverter authoritiesConverter =
+        JwtGrantedAuthoritiesConverter scopeAuthoritiesConverter =
                 new JwtGrantedAuthoritiesConverter();
 
-        authoritiesConverter.setAuthoritiesClaimName("roles");
-        authoritiesConverter.setAuthorityPrefix("ROLE_");
+        Converter<Jwt, Collection<GrantedAuthority>> authoritiesConverter = jwt -> {
+            Collection<GrantedAuthority> authorities =
+                    new ArrayList<>(scopeAuthoritiesConverter.convert(jwt));
+
+            Map<String, Object> realmAccess = jwt.getClaimAsMap("realm_access");
+            if (realmAccess == null) {
+                return authorities;
+            }
+
+            Object rolesObject = realmAccess.get("roles");
+            if (rolesObject instanceof Collection<?> roles) {
+                for (Object role : roles) {
+                    if (role instanceof String roleName && !roleName.isBlank()) {
+                        String authority = roleName.startsWith("ROLE_")
+                                ? roleName
+                                : "ROLE_" + roleName;
+                        authorities.add(new SimpleGrantedAuthority(authority));
+                    }
+                }
+            }
+
+            return authorities;
+        };
 
         JwtAuthenticationConverter converter =
                 new JwtAuthenticationConverter();
-
         converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
-
         return converter;
     }
 
@@ -123,9 +133,14 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                List.of(allowedOrigins.split(","))
-        );
+        List<String> origins = new ArrayList<>();
+        for (String origin : allowedOrigins.split(",")) {
+            String trimmedOrigin = origin.trim();
+            if (!trimmedOrigin.isBlank()) {
+                origins.add(trimmedOrigin);
+            }
+        }
+        configuration.setAllowedOrigins(origins);
 
         configuration.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
