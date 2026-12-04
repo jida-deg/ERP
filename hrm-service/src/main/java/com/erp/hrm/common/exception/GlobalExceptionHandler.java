@@ -1,6 +1,4 @@
-package com.erp.hrm.employee.common.exception;
-
-import com.erp.hrm.employee.common.response.ErrorResponse;
+package com.erp.hrm.common.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -10,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import com.erp.hrm.common.response.ErrorResponse;
 
 import java.time.Instant;
 import java.util.Map;

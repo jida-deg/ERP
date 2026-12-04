@@ -1,4 +1,4 @@
-package com.erp.hrm.employee.common.exception;
+package com.erp.hrm.common.exception;
 
 public class DuplicateResourceException extends RuntimeException {
 

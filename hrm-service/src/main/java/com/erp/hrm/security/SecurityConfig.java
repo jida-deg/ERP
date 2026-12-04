@@ -1,4 +1,4 @@
-package com.erp.hrm.employee.security;
+package com.erp.hrm.security;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.erp.hrm.employee.common.exception.EmployeeNotFoundException;
+import com.erp.hrm.common.exception.EmployeeNotFoundException;
 import com.erp.hrm.employee.entity.Employee;
 import com.erp.hrm.employee.entity.EmploymentStatus;
 import com.erp.hrm.employee.mapper.EmployeeMapper;

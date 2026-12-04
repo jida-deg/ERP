@@ -1,4 +1,4 @@
-package com.erp.hrm.employee.common.response;
+package com.erp.hrm.common.response;
 
 import java.time.Instant;
 import java.util.Map;

@@ -1,6 +1,6 @@
 package com.erp.hrm.employee.service;
 
-import com.erp.hrm.employee.common.exception.EmployeeNotFoundException;
+import com.erp.hrm.common.exception.EmployeeNotFoundException;
 import com.erp.hrm.employee.dto.EmployeeRequest;
 import com.erp.hrm.employee.dto.EmployeeResponse;
 import com.erp.hrm.employee.entity.Employee;
