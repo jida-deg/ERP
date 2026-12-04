@@ -20,6 +20,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -30,6 +32,8 @@ import java.util.Map;
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
+    private static final Logger logger = LoggerFactory.getLogger(SecurityConfig.class);
+
     @Value("${app.cors.allowed-origins}")
     private String allowedOrigins;
 
@@ -91,7 +95,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Read realm roles from Keycloak's realm_access claim and preserve scope authorities.
+    // Read client roles from Keycloak and preserve scope authorities.
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
         JwtGrantedAuthoritiesConverter scopeAuthoritiesConverter =
@@ -101,12 +105,15 @@ public class SecurityConfig {
             Collection<GrantedAuthority> authorities =
                     new ArrayList<>(scopeAuthoritiesConverter.convert(jwt));
 
-            Map<String, Object> realmAccess = jwt.getClaimAsMap("realm_access");
-            if (realmAccess == null) {
-                return authorities;
-            }
+            Map<String, Object> resourceAccess = jwt.getClaimAsMap("resource_access");
+            Object clientAccess = resourceAccess == null
+                    ? null
+                    : resourceAccess.get("hrm-service");
+            Object rolesObject = clientAccess instanceof Map<?, ?> clientClaims
+                    ? clientClaims.get("roles")
+                    : null;
+            logger.debug("Keycloak hrm-service client roles: {}", rolesObject);
 
-            Object rolesObject = realmAccess.get("roles");
             if (rolesObject instanceof Collection<?> roles) {
                 for (Object role : roles) {
                     if (role instanceof String roleName && !roleName.isBlank()) {
@@ -118,6 +125,7 @@ public class SecurityConfig {
                 }
             }
 
+            logger.debug("Spring authorities: {}", authorities);
             return authorities;
         };
 
