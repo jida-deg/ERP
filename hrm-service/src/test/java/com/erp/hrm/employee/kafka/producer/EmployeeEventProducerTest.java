@@ -17,7 +17,6 @@ import org.springframework.kafka.support.SendResult;
 class EmployeeEventProducerTest {
 
     @Test
-    @SuppressWarnings("unchecked")
     void publishesStatusChangeAndReturnsKafkaResult() {
         KafkaEventPublisher kafkaEventPublisher =
                 org.mockito.Mockito.mock(KafkaEventPublisher.class);
