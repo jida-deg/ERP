@@ -1,4 +1,4 @@
-package com.erp.hrm.department.kafka.event;
+package com.erp.hrm.kafka.event.department;
 
 import com.erp.hrm.department.entity.Department;
 

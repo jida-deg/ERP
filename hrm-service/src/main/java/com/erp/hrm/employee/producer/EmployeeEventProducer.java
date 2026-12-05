@@ -1,8 +1,8 @@
-package com.erp.hrm.employee.kafka.producer;
+package com.erp.hrm.employee.producer;
 
-import com.erp.hrm.employee.kafka.events.EmployeeRegisteredEvent;
-import com.erp.hrm.employee.kafka.events.EmployeeStatusChangedEvent;
-import com.erp.hrm.employee.kafka.events.EmployeeUpdatedEvent;
+import com.erp.hrm.kafka.event.employee.EmployeeRegisteredEvent;
+import com.erp.hrm.kafka.event.employee.EmployeeStatusChangedEvent;
+import com.erp.hrm.kafka.event.employee.EmployeeUpdatedEvent;
 import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
 
 import org.springframework.kafka.support.SendResult;

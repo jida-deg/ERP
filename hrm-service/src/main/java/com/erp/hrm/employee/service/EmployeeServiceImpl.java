@@ -5,12 +5,12 @@ import com.erp.hrm.employee.dto.EmployeeRequest;
 import com.erp.hrm.employee.dto.EmployeeResponse;
 import com.erp.hrm.employee.entity.Employee;
 import com.erp.hrm.employee.entity.EmploymentStatus;
-import com.erp.hrm.employee.kafka.events.EmployeeRegisteredEvent;
-import com.erp.hrm.employee.kafka.events.EmployeeStatusChangedEvent;
-import com.erp.hrm.employee.kafka.events.EmployeeUpdatedEvent;
-import com.erp.hrm.employee.kafka.producer.EmployeeEventProducer;
 import com.erp.hrm.employee.mapper.EmployeeMapper;
+import com.erp.hrm.employee.producer.EmployeeEventProducer;
 import com.erp.hrm.employee.repository.EmployeeRepository;
+import com.erp.hrm.kafka.event.employee.EmployeeRegisteredEvent;
+import com.erp.hrm.kafka.event.employee.EmployeeStatusChangedEvent;
+import com.erp.hrm.kafka.event.employee.EmployeeUpdatedEvent;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

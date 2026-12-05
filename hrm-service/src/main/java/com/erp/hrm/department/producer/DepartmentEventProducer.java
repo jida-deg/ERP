@@ -1,8 +1,8 @@
-package com.erp.hrm.department.kafka.producer;
+package com.erp.hrm.department.producer;
 
-import com.erp.hrm.department.kafka.event.DepartmentCreatedEvent;
-import com.erp.hrm.department.kafka.event.DepartmentDeletedEvent;
-import com.erp.hrm.department.kafka.event.DepartmentUpdatedEvent;
+import com.erp.hrm.kafka.event.department.DepartmentCreatedEvent;
+import com.erp.hrm.kafka.event.department.DepartmentDeletedEvent;
+import com.erp.hrm.kafka.event.department.DepartmentUpdatedEvent;
 import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
 
 import org.springframework.kafka.support.SendResult;

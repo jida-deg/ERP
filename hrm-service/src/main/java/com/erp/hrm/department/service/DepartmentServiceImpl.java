@@ -8,12 +8,13 @@ import com.erp.hrm.department.dto.DepartmentResponse;
 import com.erp.hrm.department.dto.DepartmentSearchCriteria;
 import com.erp.hrm.department.entity.Department;
 import com.erp.hrm.department.entity.DepartmentStatus;
-import com.erp.hrm.department.kafka.event.DepartmentCreatedEvent;
-import com.erp.hrm.department.kafka.event.DepartmentDeletedEvent;
-import com.erp.hrm.department.kafka.event.DepartmentUpdatedEvent;
-import com.erp.hrm.department.kafka.producer.DepartmentEventProducer;
 import com.erp.hrm.department.mapper.DepartmentMapper;
+import com.erp.hrm.department.producer.DepartmentEventProducer;
 import com.erp.hrm.department.repository.DepartmentRepository;
+import com.erp.hrm.kafka.event.department.DepartmentCreatedEvent;
+import com.erp.hrm.kafka.event.department.DepartmentDeletedEvent;
+import com.erp.hrm.kafka.event.department.DepartmentUpdatedEvent;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

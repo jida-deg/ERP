@@ -14,7 +14,7 @@ import org.springframework.kafka.support.SendResult;
 class PositionEventProducerTest {
 
     @Test
-//     @SuppressWarnings("unchecked")
+//   @SuppressWarnings("unchecked")
     void publishesPositionCreatedEventToPositionTopicWithUuidKey() {
         KafkaEventPublisher publisher = org.mockito.Mockito.mock(KafkaEventPublisher.class);
         PositionEventProducer producer = new PositionEventProducer(publisher);

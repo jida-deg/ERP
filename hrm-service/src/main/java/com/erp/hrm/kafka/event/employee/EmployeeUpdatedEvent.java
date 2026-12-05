@@ -1,11 +1,11 @@
-package com.erp.hrm.employee.kafka.events;
+package com.erp.hrm.kafka.event.employee;
 
 import com.erp.hrm.employee.entity.Employee;
 
 import java.time.Instant;
 import java.util.UUID;
 
-public record EmployeeRegisteredEvent(
+public record EmployeeUpdatedEvent(
         UUID eventId,
         UUID employeeId,
         String employeeCode,
@@ -17,8 +17,8 @@ public record EmployeeRegisteredEvent(
         Instant occurredAt
 ) {
 
-    public static EmployeeRegisteredEvent from(Employee employee) {
-        return new EmployeeRegisteredEvent(
+    public static EmployeeUpdatedEvent from(Employee employee) {
+        return new EmployeeUpdatedEvent(
                 UUID.randomUUID(),
                 employee.getId(),
                 employee.getEmployeeCode(),

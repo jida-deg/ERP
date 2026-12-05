@@ -1,4 +1,4 @@
-package com.erp.hrm.employee.kafka.events;
+package com.erp.hrm.kafka.event.employee;
 
 import com.erp.hrm.employee.entity.Employee;
 import com.erp.hrm.employee.entity.EmploymentStatus;

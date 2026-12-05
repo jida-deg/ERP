@@ -5,8 +5,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.erp.hrm.employee.entity.EmploymentStatus;
-import com.erp.hrm.employee.kafka.events.EmployeeStatusChangedEvent;
+import com.erp.hrm.employee.producer.EmployeeEventProducer;
 import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
+import com.erp.hrm.kafka.event.employee.EmployeeStatusChangedEvent;
 
 import java.time.Instant;
 import java.util.UUID;
