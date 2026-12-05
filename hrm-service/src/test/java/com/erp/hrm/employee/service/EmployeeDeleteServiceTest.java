@@ -8,6 +8,8 @@ import static org.mockito.Mockito.when;
 import com.erp.hrm.common.exception.EmployeeNotFoundException;
 import com.erp.hrm.employee.entity.Employee;
 import com.erp.hrm.employee.entity.EmploymentStatus;
+import com.erp.hrm.employee.kafka.events.EmployeeStatusChangedEvent;
+import com.erp.hrm.employee.kafka.producer.EmployeeEventProducer;
 import com.erp.hrm.employee.mapper.EmployeeMapper;
 import com.erp.hrm.employee.repository.EmployeeRepository;
 import java.util.Optional;
@@ -20,11 +22,17 @@ class EmployeeDeleteServiceTest {
 
     private EmployeeRepository employeeRepository;
     private EmployeeServiceImpl employeeService;
+    private EmployeeEventProducer employeeEventProducer;
 
     @BeforeEach
     void setUp() {
         employeeRepository = Mockito.mock(EmployeeRepository.class);
-        employeeService = new EmployeeServiceImpl(employeeRepository, new EmployeeMapper());
+        employeeEventProducer = Mockito.mock(EmployeeEventProducer.class);
+        employeeService = new EmployeeServiceImpl(
+                employeeRepository,
+                new EmployeeMapper(),
+                employeeEventProducer
+        );
     }
 
     @Test
@@ -32,11 +40,15 @@ class EmployeeDeleteServiceTest {
         UUID id = UUID.randomUUID();
         Employee employee = new Employee();
         when(employeeRepository.findById(id)).thenReturn(Optional.of(employee));
+        when(employeeRepository.save(employee)).thenReturn(employee);
 
         employeeService.deleteEmployee(id);
 
         assertEquals(EmploymentStatus.INACTIVE, employee.getEmploymentStatus());
         verify(employeeRepository).save(employee);
+        verify(employeeEventProducer).publishEmployeeStatusChanged(
+                Mockito.any(EmployeeStatusChangedEvent.class)
+        );
     }
 
     @Test

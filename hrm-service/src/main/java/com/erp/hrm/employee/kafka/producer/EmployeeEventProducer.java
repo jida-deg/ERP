@@ -3,7 +3,8 @@ package com.erp.hrm.employee.kafka.producer;
 import com.erp.hrm.employee.kafka.events.EmployeeRegisteredEvent;
 import com.erp.hrm.employee.kafka.events.EmployeeStatusChangedEvent;
 import com.erp.hrm.employee.kafka.events.EmployeeUpdatedEvent;
-import org.springframework.kafka.core.KafkaTemplate;
+import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
+
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
@@ -21,20 +22,19 @@ public class EmployeeEventProducer {
     private static final String EMPLOYEE_STATUS_CHANGED_TOPIC =
             "hrm.employee.status-changed";
 
-    private final KafkaTemplate<String, Object> kafkaTemplate;
+    private final KafkaEventPublisher kafkaEventPublisher;
 
-    public EmployeeEventProducer(
-            KafkaTemplate<String, Object> kafkaTemplate) {
-        this.kafkaTemplate = kafkaTemplate;
+    public EmployeeEventProducer(KafkaEventPublisher kafkaEventPublisher) {
+        this.kafkaEventPublisher = kafkaEventPublisher;
     }
 
     // Publish employee registration event
     public CompletableFuture<SendResult<String, Object>> publishEmployeeRegistered(
             EmployeeRegisteredEvent event) {
 
-        return kafkaTemplate.send(
+        return kafkaEventPublisher.publish(
                 EMPLOYEE_REGISTERED_TOPIC,
-                event.employeeId().toString(),
+                event.employeeId(),
                 event
         );
     }
@@ -43,9 +43,9 @@ public class EmployeeEventProducer {
     public CompletableFuture<SendResult<String, Object>> publishEmployeeUpdated(
             EmployeeUpdatedEvent event) {
 
-        return kafkaTemplate.send(
+        return kafkaEventPublisher.publish(
                 EMPLOYEE_UPDATED_TOPIC,
-                event.employeeId().toString(),
+                event.employeeId(),
                 event
         );
     }
@@ -54,9 +54,9 @@ public class EmployeeEventProducer {
     public CompletableFuture<SendResult<String, Object>> publishEmployeeStatusChanged(
             EmployeeStatusChangedEvent event) {
 
-        return kafkaTemplate.send(
+        return kafkaEventPublisher.publish(
                 EMPLOYEE_STATUS_CHANGED_TOPIC,
-                event.employeeId().toString(),
+                event.employeeId(),
                 event
         );
     }

@@ -1,6 +1,10 @@
 spring:
   config:
     import: optional:file:./infrastructure/docker/.env[.properties]
+  kafka:
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
   datasource:
     url: jdbc:postgresql://localhost:${POSTGRES_PORT:5434}/${POSTGRES_DB:hrm_db}
     username: ${POSTGRES_USER:hrm_user}

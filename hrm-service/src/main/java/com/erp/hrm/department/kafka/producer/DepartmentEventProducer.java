@@ -3,9 +3,8 @@ package com.erp.hrm.department.kafka.producer;
 import com.erp.hrm.department.kafka.event.DepartmentCreatedEvent;
 import com.erp.hrm.department.kafka.event.DepartmentDeletedEvent;
 import com.erp.hrm.department.kafka.event.DepartmentUpdatedEvent;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
+import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
+
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
@@ -15,9 +14,6 @@ import java.util.concurrent.CompletableFuture;
 @Component
 public class DepartmentEventProducer {
 
-    private static final Logger logger =
-            LoggerFactory.getLogger(DepartmentEventProducer.class);
-
     private static final String DEPARTMENT_CREATED_TOPIC =
             "hrm.department.created";
     private static final String DEPARTMENT_UPDATED_TOPIC =
@@ -25,10 +21,10 @@ public class DepartmentEventProducer {
     private static final String DEPARTMENT_DELETED_TOPIC =
             "hrm.department.deleted";
 
-    private final KafkaTemplate<String, Object> kafkaTemplate;
+    private final KafkaEventPublisher kafkaEventPublisher;
 
-    public DepartmentEventProducer(KafkaTemplate<String, Object> kafkaTemplate) {
-        this.kafkaTemplate = kafkaTemplate;
+    public DepartmentEventProducer(KafkaEventPublisher kafkaEventPublisher) {
+        this.kafkaEventPublisher = kafkaEventPublisher;
     }
 
     public CompletableFuture<SendResult<String, Object>> publishDepartmentCreated(
@@ -66,20 +62,10 @@ public class DepartmentEventProducer {
             UUID departmentId,
             Object event) {
 
-        CompletableFuture<SendResult<String, Object>> result =
-                kafkaTemplate.send(topic, departmentId.toString(), event);
-
-        result.whenComplete((sendResult, exception) -> {
-            if (exception != null) {
-                logger.error(
-                        "Failed to publish department event to topic {} for department {}",
-                        topic,
-                        departmentId,
-                        exception
-                );
-            }
-        });
-
-        return result;
+        return kafkaEventPublisher.publish(
+                topic,
+                departmentId,
+                event
+        );
     }
 }

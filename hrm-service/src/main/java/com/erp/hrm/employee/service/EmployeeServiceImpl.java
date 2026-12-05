@@ -4,6 +4,11 @@ import com.erp.hrm.common.exception.EmployeeNotFoundException;
 import com.erp.hrm.employee.dto.EmployeeRequest;
 import com.erp.hrm.employee.dto.EmployeeResponse;
 import com.erp.hrm.employee.entity.Employee;
+import com.erp.hrm.employee.entity.EmploymentStatus;
+import com.erp.hrm.employee.kafka.events.EmployeeRegisteredEvent;
+import com.erp.hrm.employee.kafka.events.EmployeeStatusChangedEvent;
+import com.erp.hrm.employee.kafka.events.EmployeeUpdatedEvent;
+import com.erp.hrm.employee.kafka.producer.EmployeeEventProducer;
 import com.erp.hrm.employee.mapper.EmployeeMapper;
 import com.erp.hrm.employee.repository.EmployeeRepository;
 
@@ -20,14 +25,17 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     private final EmployeeRepository employeeRepository;
     private final EmployeeMapper employeeMapper;
+    private final EmployeeEventProducer employeeEventProducer;
 
     // Constructor injection
     public EmployeeServiceImpl(
             EmployeeRepository employeeRepository,
-            EmployeeMapper employeeMapper) {
+            EmployeeMapper employeeMapper,
+            EmployeeEventProducer employeeEventProducer) {
 
         this.employeeRepository = employeeRepository;
         this.employeeMapper = employeeMapper;
+        this.employeeEventProducer = employeeEventProducer;
     }
 
     // Register a new employee
@@ -53,6 +61,10 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         // Save employee in PostgreSQL
         Employee savedEmployee = employeeRepository.save(employee);
+
+        employeeEventProducer.publishEmployeeRegistered(
+                EmployeeRegisteredEvent.from(savedEmployee)
+        );
 
         // Convert saved entity into response DTO
         return employeeMapper.toResponse(savedEmployee);
@@ -96,6 +108,10 @@ public class EmployeeServiceImpl implements EmployeeService {
         // Save updated employee
         Employee updatedEmployee = employeeRepository.save(employee);
 
+        employeeEventProducer.publishEmployeeUpdated(
+                EmployeeUpdatedEvent.from(updatedEmployee)
+        );
+
         return employeeMapper.toResponse(updatedEmployee);
     }
 
@@ -107,8 +123,14 @@ public class EmployeeServiceImpl implements EmployeeService {
                 .orElseThrow(() -> new EmployeeNotFoundException(
                         "Employee not found with ID: " + id
                 ));
-                
+
+        EmploymentStatus previousStatus = employee.getEmploymentStatus();
         employeeMapper.deleteEmployee(employee);
-        employeeRepository.save(employee);
+        Employee updatedEmployee = employeeRepository.save(employee);
+        if (previousStatus != updatedEmployee.getEmploymentStatus()) {
+            employeeEventProducer.publishEmployeeStatusChanged(
+                    EmployeeStatusChangedEvent.from(updatedEmployee, previousStatus)
+            );
+        }
     }
 }

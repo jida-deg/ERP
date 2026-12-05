@@ -6,11 +6,12 @@ import static org.mockito.Mockito.when;
 
 import com.erp.hrm.employee.entity.EmploymentStatus;
 import com.erp.hrm.employee.kafka.events.EmployeeStatusChangedEvent;
+import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
+
 import java.time.Instant;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import org.junit.jupiter.api.Test;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 
 class EmployeeEventProducerTest {
@@ -18,9 +19,10 @@ class EmployeeEventProducerTest {
     @Test
     @SuppressWarnings("unchecked")
     void publishesStatusChangeAndReturnsKafkaResult() {
-        KafkaTemplate<String, Object> kafkaTemplate =
-                (KafkaTemplate<String, Object>) org.mockito.Mockito.mock(KafkaTemplate.class);
-        EmployeeEventProducer producer = new EmployeeEventProducer(kafkaTemplate);
+        KafkaEventPublisher kafkaEventPublisher =
+                org.mockito.Mockito.mock(KafkaEventPublisher.class);
+        EmployeeEventProducer producer =
+                new EmployeeEventProducer(kafkaEventPublisher);
         UUID employeeId = UUID.randomUUID();
         EmployeeStatusChangedEvent event = new EmployeeStatusChangedEvent(
                 UUID.randomUUID(),
@@ -33,16 +35,16 @@ class EmployeeEventProducerTest {
         CompletableFuture<SendResult<String, Object>> sendResult =
                 new CompletableFuture<>();
 
-        when(kafkaTemplate.send(
+        when(kafkaEventPublisher.publish(
                 "hrm.employee.status-changed",
-                employeeId.toString(),
+                employeeId,
                 event
         )).thenReturn(sendResult);
 
         assertSame(sendResult, producer.publishEmployeeStatusChanged(event));
-        verify(kafkaTemplate).send(
+        verify(kafkaEventPublisher).publish(
                 "hrm.employee.status-changed",
-                employeeId.toString(),
+                employeeId,
                 event
         );
     }

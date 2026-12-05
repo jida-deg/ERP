@@ -1,4 +1,4 @@
-package com.erp.hrm.common.kafka.config;
+package com.erp.hrm.kafka.config;
 
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
