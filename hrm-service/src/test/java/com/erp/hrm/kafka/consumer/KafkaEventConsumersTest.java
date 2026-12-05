@@ -55,6 +55,18 @@ class KafkaEventConsumersTest {
     }
 
     @Test
+    void consumesUpdatedAndDeletedPositionEventJson() {
+        PositionEventConsumer consumer = new PositionEventConsumer(objectMapper);
+        String payload = """
+                {"eventId":"d83c2190-5d28-4c18-b968-495edb0c209e",
+                 "positionId":"da221590-5e15-4fdb-8f72-47b6e230a971"}
+                """;
+
+        assertDoesNotThrow(() -> consumer.consume(payload, "hrm.position.updated"));
+        assertDoesNotThrow(() -> consumer.consume(payload, "hrm.position.deleted"));
+    }
+
+    @Test
     void propagatesMalformedEventJson() {
         EmployeeEventConsumer consumer = new EmployeeEventConsumer(objectMapper);
 
