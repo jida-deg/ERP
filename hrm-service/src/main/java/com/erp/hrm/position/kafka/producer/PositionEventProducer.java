@@ -1,9 +1,10 @@
 package com.erp.hrm.position.kafka.producer;
 
+import com.erp.hrm.kafka.event.position.PositionCreatedEvent;
+import com.erp.hrm.kafka.event.position.PositionDeletedEvent;
+import com.erp.hrm.kafka.event.position.PositionUpdatedEvent;
 import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
-import com.erp.hrm.position.kafka.event.PositionCreatedEvent;
-import com.erp.hrm.position.kafka.event.PositionDeletedEvent;
-import com.erp.hrm.position.kafka.event.PositionUpdatedEvent;
+
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 

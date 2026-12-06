@@ -1,4 +1,4 @@
-package com.erp.hrm.position.kafka.event;
+package com.erp.hrm.kafka.event.position;
 
 import com.erp.hrm.position.entity.Position;
 

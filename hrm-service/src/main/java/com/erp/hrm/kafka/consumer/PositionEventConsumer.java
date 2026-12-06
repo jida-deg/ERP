@@ -1,14 +1,16 @@
 package com.erp.hrm.kafka.consumer;
 
-import com.erp.hrm.position.kafka.event.PositionCreatedEvent;
-import com.erp.hrm.position.kafka.event.PositionDeletedEvent;
-import com.erp.hrm.position.kafka.event.PositionUpdatedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.stereotype.Component;
+
+import com.erp.hrm.kafka.event.position.PositionCreatedEvent;
+import com.erp.hrm.kafka.event.position.PositionDeletedEvent;
+import com.erp.hrm.kafka.event.position.PositionUpdatedEvent;
+
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.UUID;

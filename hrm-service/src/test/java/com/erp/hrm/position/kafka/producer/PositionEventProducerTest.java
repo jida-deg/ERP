@@ -3,8 +3,9 @@ package com.erp.hrm.position.kafka.producer;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.erp.hrm.kafka.event.position.PositionCreatedEvent;
 import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
-import com.erp.hrm.position.kafka.event.PositionCreatedEvent;
+
 import java.time.Instant;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;

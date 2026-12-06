@@ -1,4 +1,4 @@
-package com.erp.hrm.position.kafka.event;
+package com.erp.hrm.kafka.event.position;
 
 import com.erp.hrm.position.entity.Position;
 import com.erp.hrm.position.entity.PositionStatus;
@@ -6,7 +6,7 @@ import com.erp.hrm.position.entity.PositionStatus;
 import java.time.Instant;
 import java.util.UUID;
 
-public record PositionUpdatedEvent(
+public record PositionCreatedEvent(
         UUID eventId,
         UUID positionId,
         String positionCode,
@@ -16,12 +16,12 @@ public record PositionUpdatedEvent(
         Instant occurredAt
 ) {
 
-    public static PositionUpdatedEvent from(Position position) {
-        return new PositionUpdatedEvent(
+    public static PositionCreatedEvent from(Position position) {
+        return new PositionCreatedEvent(
                 UUID.randomUUID(),
                 position.getId(),
                 position.getPositionCode(),
-                position.getName(),
+                position.getTitle(),
                 position.getDescription(),
                 position.getStatus(),
                 Instant.now()
