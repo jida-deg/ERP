@@ -5,6 +5,7 @@ import static org.mockito.Mockito.when;
 
 import com.erp.hrm.kafka.event.position.PositionCreatedEvent;
 import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
+import com.erp.hrm.position.producer.PositionEventProducer;
 
 import java.time.Instant;
 import java.util.UUID;

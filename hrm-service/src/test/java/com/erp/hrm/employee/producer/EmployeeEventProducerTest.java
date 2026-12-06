@@ -1,11 +1,11 @@
-package com.erp.hrm.employee.kafka.producer;
+package com.erp.hrm.employee.producer;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.erp.hrm.employee.entity.EmploymentStatus;
-import com.erp.hrm.employee.producer.EmployeeEventProducer;
+// import com.erp.hrm.employee.producer.EmployeeEventProducer;
 import com.erp.hrm.kafka.publisher.KafkaEventPublisher;
 import com.erp.hrm.kafka.event.employee.EmployeeStatusChangedEvent;
 

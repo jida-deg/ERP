@@ -1,4 +1,4 @@
-package com.erp.hrm.position.kafka.producer;
+package com.erp.hrm.position.producer;
 
 import com.erp.hrm.kafka.event.position.PositionCreatedEvent;
 import com.erp.hrm.kafka.event.position.PositionDeletedEvent;
