@@ -4,11 +4,15 @@ import com.erp.hrm.common.exception.DuplicateResourceException;
 import com.erp.hrm.common.exception.ResourceNotFoundException;
 import com.erp.hrm.department.entity.Department;
 import com.erp.hrm.department.repository.DepartmentRepository;
+import com.erp.hrm.kafka.event.position.PositionCreatedEvent;
+import com.erp.hrm.kafka.event.position.PositionDeletedEvent;
+import com.erp.hrm.kafka.event.position.PositionUpdatedEvent;
 import com.erp.hrm.position.dto.PositionRequest;
 import com.erp.hrm.position.dto.PositionResponse;
 import com.erp.hrm.position.dto.PositionSearchCriteria;
 import com.erp.hrm.position.entity.Position;
 import com.erp.hrm.position.mapper.PositionMapper;
+import com.erp.hrm.position.producer.PositionEventProducer;
 import com.erp.hrm.position.repository.PositionRepository;
 import com.erp.hrm.position.specification.PositionSpecification;
 
@@ -30,6 +34,7 @@ public class PositionServiceImpl implements PositionService {
     private final PositionRepository positionRepository;
     private final DepartmentRepository departmentRepository;
     private final PositionMapper positionMapper;
+    private final PositionEventProducer positionEventProducer;
 
     @Override
     public PositionResponse createPosition(PositionRequest request) {
@@ -45,6 +50,10 @@ public class PositionServiceImpl implements PositionService {
         Position position = positionMapper.toEntity(request, department);
 
         Position savedPosition = positionRepository.save(position);
+
+        positionEventProducer.publishPositionCreated(
+                PositionCreatedEvent.from(savedPosition)
+        );
 
         return positionMapper.toResponse(savedPosition);
     }
@@ -91,6 +100,10 @@ public class PositionServiceImpl implements PositionService {
 
         Position updatedPosition = positionRepository.save(position);
 
+        positionEventProducer.publishPositionUpdated(
+                PositionUpdatedEvent.from(updatedPosition)
+        );
+
         return positionMapper.toResponse(updatedPosition);
     }
 
@@ -98,6 +111,10 @@ public class PositionServiceImpl implements PositionService {
     public void deletePosition(UUID id) {
 
         Position position = findPosition(id);
+
+        positionEventProducer.publishPositionDeleted(
+                PositionDeletedEvent.from(position)
+        );
 
         positionRepository.delete(position);
     }
