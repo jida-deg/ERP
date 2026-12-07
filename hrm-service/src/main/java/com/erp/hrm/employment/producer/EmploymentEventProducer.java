@@ -35,7 +35,7 @@ public class EmploymentEventProducer {
     ) {
         eventPublisher.publish(
                 CONTRACT_CREATED,
-                event.contractId().toString(),
+                event.contractId(),
                 event
         );
 
@@ -48,7 +48,7 @@ public class EmploymentEventProducer {
     ) {
         eventPublisher.publish(
                 CONTRACT_ACTIVATED,
-                event.contractId().toString(),
+                event.contractId(),
                 event
         );
 
@@ -61,7 +61,7 @@ public class EmploymentEventProducer {
     ) {
         eventPublisher.publish(
                 CONTRACT_TERMINATED,
-                event.contractId().toString(),
+                event.contractId(),
                 event
         );
 
@@ -74,7 +74,7 @@ public class EmploymentEventProducer {
     ) {
         eventPublisher.publish(
                 CONTRACT_RENEWED,
-                event.contractId().toString(),
+                event.contractId(),
                 event
         );
 
@@ -87,33 +87,11 @@ public class EmploymentEventProducer {
     ) {
         eventPublisher.publish(
                 STATUS_CHANGED,
-                event.contractId().toString(),
+                event.contractId(),
                 event
         );
 
         log.info("Published employment status changed event: {}",
                 event.contractId());
     }
-@Component
-@RequiredArgsConstructor
-public class EmploymentEventProducer {
-
-    private final KafkaEventPublisher eventPublisher;
-
-    public void publishContractCreated(EmploymentContractCreatedEvent event) {
-        eventPublisher.publish(
-                "hrm.employment.contract-created",
-                event.contractId().toString(),
-                event
-        );
-    }
-
-    public void publishStatusChanged(EmploymentStatusChangedEvent event) {
-        eventPublisher.publish(
-                "hrm.employment.status-changed",
-                event.contractId().toString(),
-                event
-        );
-    }
-}    
 }

@@ -8,6 +8,11 @@ import com.erp.hrm.employment.entity.*;
 import com.erp.hrm.employment.mapper.EmploymentMapper;
 import com.erp.hrm.employment.producer.EmploymentEventProducer;
 import com.erp.hrm.employment.repository.*;
+import com.erp.hrm.kafka.event.employment.EmploymentContractActivatedEvent;
+import com.erp.hrm.kafka.event.employment.EmploymentContractCreatedEvent;
+import com.erp.hrm.kafka.event.employment.EmploymentContractRenewedEvent;
+import com.erp.hrm.kafka.event.employment.EmploymentContractTerminatedEvent;
+import com.erp.hrm.kafka.event.employment.EmploymentStatusChangedEvent;
 
 import com.erp.hrm.common.exception.ResourceNotFoundException;
 import com.erp.hrm.common.exception.DuplicateResourceException;
@@ -19,8 +24,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -76,6 +84,21 @@ public class EmploymentServiceImpl implements EmploymentService {
                 savedContract.getStartDate(),
                 "Employment contract created",
                 null
+        );
+
+        EmploymentContractCreatedEvent event =
+                new EmploymentContractCreatedEvent(
+                        savedContract.getId(),
+                        employee.getId(),
+                        savedContract.getContractNumber(),
+                        savedContract.getContractType().name(),
+                        savedContract.getEmploymentType().name(),
+                        savedContract.getStartDate(),
+                        savedContract.getEndDate(),
+                        LocalDateTime.now()
+                );
+        publishAfterCommit(
+                () -> eventProducer.publishContractCreated(event)
         );
 
         log.info("Employment contract created: {}",
@@ -221,6 +244,13 @@ public class EmploymentServiceImpl implements EmploymentService {
                 changedBy
         );
 
+        publishStatusEvent(
+                contract,
+                previousStatus,
+                status,
+                changedBy
+        );
+
         log.info("Contract {} status changed from {} to {}",
                 contractId, previousStatus, status);
 
@@ -311,6 +341,13 @@ public class EmploymentServiceImpl implements EmploymentService {
             );
         }
 
+        if (request.probationEndDate() != null &&
+                request.probationStartDate() == null) {
+            throw new IllegalArgumentException(
+                    "Probation start date is required when an end date is provided"
+            );
+        }
+
         if (request.probationStartDate() != null &&
                 request.probationEndDate() != null &&
                 request.probationEndDate()
@@ -385,14 +422,83 @@ public class EmploymentServiceImpl implements EmploymentService {
 
         historyRepository.save(history);
     }
-    private void publishAfterCommit(Runnable publisher) {
-    TransactionSynchronizationManager.registerSynchronization(
-            new TransactionSynchronization() {
-                @Override
-                public void afterCommit() {
-                    publisher.run();
-                }
+
+    private void publishStatusEvent(
+            EmploymentContract contract,
+            ContractStatus previousStatus,
+            ContractStatus status,
+            UUID changedBy
+    ) {
+        UUID contractId = contract.getId();
+        UUID employeeId = contract.getEmployee().getId();
+        String contractNumber = contract.getContractNumber();
+        LocalDateTime occurredAt = LocalDateTime.now();
+
+        switch (status) {
+            case ACTIVE -> {
+                EmploymentContractActivatedEvent event =
+                        new EmploymentContractActivatedEvent(
+                                contractId,
+                                employeeId,
+                                contractNumber,
+                                changedBy,
+                                occurredAt
+                        );
+                publishAfterCommit(
+                        () -> eventProducer.publishContractActivated(event)
+                );
             }
-    );
-}
+            case TERMINATED -> {
+                EmploymentContractTerminatedEvent event =
+                        new EmploymentContractTerminatedEvent(
+                                contractId,
+                                employeeId,
+                                contractNumber,
+                                changedBy,
+                                occurredAt
+                        );
+                publishAfterCommit(
+                        () -> eventProducer.publishContractTerminated(event)
+                );
+            }
+            case RENEWED -> {
+                EmploymentContractRenewedEvent event =
+                        new EmploymentContractRenewedEvent(
+                                contractId,
+                                employeeId,
+                                contractNumber,
+                                changedBy,
+                                occurredAt
+                        );
+                publishAfterCommit(
+                        () -> eventProducer.publishContractRenewed(event)
+                );
+            }
+            case EXPIRED, DRAFT -> {
+                EmploymentStatusChangedEvent event =
+                        new EmploymentStatusChangedEvent(
+                                contractId,
+                                employeeId,
+                                previousStatus.name(),
+                                status.name(),
+                                changedBy,
+                                occurredAt
+                        );
+                publishAfterCommit(
+                        () -> eventProducer.publishStatusChanged(event)
+                );
+            }
+        }
+    }
+
+    private void publishAfterCommit(Runnable publisher) {
+        TransactionSynchronizationManager.registerSynchronization(
+                new TransactionSynchronization() {
+                    @Override
+                    public void afterCommit() {
+                        publisher.run();
+                    }
+                }
+        );
+    }
 }
