@@ -1,5 +1,6 @@
 package com.erp.hrm.payroll.entity;
 
+import com.erp.hrm.employee.entity.Employee;
 import com.erp.hrm.util.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,7 +19,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.UUID;
+// import java.util.UUID;
 
 @Entity
 @Table(
@@ -39,8 +40,9 @@ public class PayrollRecord extends BaseEntity {
     @JoinColumn(name = "payroll_period_id", nullable = false)
     private PayrollPeriod payrollPeriod;
 
-    @Column(name = "employee_id", nullable = false)
-    private UUID employeeId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "employee_id", nullable = false)
+    private Employee employee;
 
     @Column(name = "basic_salary", nullable = false, precision = 12, scale = 2)
     @Builder.Default

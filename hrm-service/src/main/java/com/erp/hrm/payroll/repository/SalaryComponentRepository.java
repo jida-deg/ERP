@@ -22,4 +22,9 @@ public interface SalaryComponentRepository
             UUID salaryStructureId,
             String componentName
     );
+
+    List<SalaryComponent> findBySalaryStructureIdAndComponentNameIgnoreCase(
+            UUID salaryStructureId,
+            String componentName
+    );
 }
