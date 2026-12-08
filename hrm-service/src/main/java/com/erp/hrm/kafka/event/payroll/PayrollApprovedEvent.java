@@ -22,7 +22,7 @@ public record PayrollApprovedEvent(
 
         int totalEmployees,
 
-        List<CurrencyPayrollSummary> totalsByCurrency,
+        List<PayrollCurrencySummary> totalsByCurrency,
 
         UUID approvedBy,
 
@@ -30,10 +30,16 @@ public record PayrollApprovedEvent(
 
 ) {
 
-    public record CurrencyPayrollSummary(
+    public record PayrollCurrencySummary(
+
             String currency,
+
             BigDecimal totalEarnings,
+
             BigDecimal totalDeductions,
+
             BigDecimal totalNetSalary
-    ) {}
+
+    ) {
+    }
 }
