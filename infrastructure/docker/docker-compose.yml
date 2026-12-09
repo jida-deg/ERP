@@ -47,7 +47,7 @@ services:
 
   hrm-service:
     build:
-      context: ../../hrm-service
+      context: ../../server-side/hrm-service
       dockerfile: Dockerfile
     container_name: hrm-service
     restart: unless-stopped
