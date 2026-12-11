@@ -1,13 +1,9 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="hero_section">
-      <main className="hero_section__content">
-        <div>
-           <h2>Welcome to the Home Page</h2>
-        </div>
-      </main>
-    </div>
+    <main className="hero_section">
+      <div className="hero_section__content">
+        <h2>Welcome to the Home Page1</h2>
+      </div>
+    </main>
   );
 }
