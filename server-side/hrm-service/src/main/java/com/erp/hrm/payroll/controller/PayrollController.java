@@ -125,7 +125,7 @@ public class PayrollController {
 
     // PAYROLL RECORDS
 
-    @GetMapping("/records")
+    @GetMapping("/records/list")
     @PreAuthorize("hasAnyRole('HR_STAFF', 'HR_MANAGER', 'HR_ADMIN')")
     public ResponseEntity<List<PayrollRecordResponse>> getPayrollRecords(
             @RequestParam(required = false) UUID employeeId,

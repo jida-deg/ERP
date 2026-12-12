@@ -1,40 +1,20 @@
-import type { ReactNode } from "react";
+import Header from "@/components/layout/Header";
+import Sidebar from "@/components/layout/Sidebar";
+import styles from "./Dashboard.module.css";
 
 interface DashboardLayoutProps {
-  children: ReactNode;
+  children: React.ReactNode;
 }
 
-export default function DashboardLayout({
-  children,
-}: DashboardLayoutProps) {
+export default function DashboardLayout(
+  { children }: DashboardLayoutProps
+) {
   return (
-    <div className="dashboard-layout">
-      <aside className="sidebar">
-        <h2>ERP | HRM</h2>
-
-        <nav>
-          <ul>
-            <li>Dashboard</li>
-            <li>Employees</li>
-            <li>Departments</li>
-            <li>Positions</li>
-            <li>Attendance</li>
-            <li>Leave</li>
-            <li>Employment</li>
-            <li>Payroll</li>
-            <li>Recruitment</li>
-          </ul>
-        </nav>
-      </aside>
-
-      <div className="dashboard-main">
-        <header className="dashboard-header">
-          <h2>Human Resource Management</h2>
-        </header>
-
-        <main className="dashboard-content">
-          {children}
-        </main>
+    <div className={styles.dashboardLayout}>
+      <Sidebar />
+      <div className={styles.dashboardContent}>
+        <Header />
+        <main className={styles.dashboardMain}>{children}</main>
       </div>
     </div>
   );
