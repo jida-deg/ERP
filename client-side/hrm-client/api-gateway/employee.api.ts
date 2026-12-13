@@ -1,6 +1,6 @@
-import axios from "axios";
 import employeeSchema from "@/app/employees/new/employee.schema";
 import z from "zod";
+import apiClient from "@/api-gateway/axios";
 
 
 export interface EmployeeResponse {
@@ -18,7 +18,7 @@ export interface EmployeeResponse {
 
 export const createEmployee = async (employeeData: z.infer<typeof employeeSchema>): Promise<EmployeeResponse> => {
   try {
-    const response = await axios.post<EmployeeResponse>(`${process.env.PUBLIC_API_URL}/employees`, employeeData);
+    const response = await apiClient.post<EmployeeResponse>("/employees", employeeData);
     return response.data;
   } catch (error) {
     console.error("Error creating employee:", error);
