@@ -1,0 +1,91 @@
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin-bottom: 6px;
+}
+
+.header p {
+  color: #6b7280;
+}
+
+.header a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail span {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.detail strong {
+  color: #111827;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.editButton,
+.deleteButton {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.editButton {
+  background: #2563eb;
+  color: white;
+}
+
+.deleteButton {
+  background: #dc2626;
+  color: white;
+}
+
+.error {
+  color: #dc2626;
+  padding: 24px;
+}
+
+.message {
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+}
