@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import {
   getDepartments,
+  updateDepartmentStatus,
 } from "@/api-gateway/department.api";
 
 import type {
@@ -19,6 +20,37 @@ export default function DepartmentsPage() {
   const [error, setError] = useState("");
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
+  const [updatingId, setUpdatingId] = useState<string | null>(null);
+
+  async function handleStatusChange(department: DepartmentResponse) {
+    const activate = department.status !== "ACTIVE";
+    const action = activate ? "activate" : "deactivate";
+
+    if (!window.confirm(`Are you sure you want to ${action} "${department.name}"?`)) {
+      return;
+    }
+
+    try {
+      setUpdatingId(department.id);
+      setError("");
+
+      const updatedDepartment = await updateDepartmentStatus(
+        department.id,
+        activate
+      );
+
+      setDepartments((current) =>
+        current.map((item) =>
+          item.id === updatedDepartment.id ? updatedDepartment : item
+        )
+      );
+    } catch (err) {
+      console.error("Failed to update department status:", err);
+      setError("Unable to update department status.");
+    } finally {
+      setUpdatingId(null);
+    }
+  }
 
   useEffect(() => {
     async function loadDepartments() {
@@ -87,11 +119,37 @@ export default function DepartmentsPage() {
                       <td>
                         {department.parentDepartmentName || "None"}
                       </td>
-                      <td>{department.status}</td>
+                      <td>
+                        <span
+                          className={`${styles.status} ${
+                            department.status === "ACTIVE"
+                              ? styles.active
+                              : styles.inactive
+                          }`}
+                        >
+                          {department.status}
+                        </span>
+                      </td>
                       <td>
                         <Link href={`/departments/${department.id}`}>
                           View
                         </Link>
+                        <button
+                          type="button"
+                          className={`${styles.statusButton} ${
+                            department.status === "ACTIVE"
+                              ? styles.deactivateButton
+                              : styles.activateButton
+                          }`}
+                          onClick={() => handleStatusChange(department)}
+                          disabled={updatingId === department.id}
+                        >
+                          {updatingId === department.id
+                            ? "Updating..."
+                            : department.status === "ACTIVE"
+                              ? "Deactivate"
+                              : "Activate"}
+                        </button>
                       </td>
                     </tr>
                   ))

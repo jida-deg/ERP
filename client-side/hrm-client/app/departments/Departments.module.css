@@ -55,6 +55,55 @@
   text-decoration: none;
 }
 
+.table td:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status {
+  display: inline-block;
+  min-width: 72px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.active {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.inactive {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.statusButton {
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.activateButton {
+  border: 1px solid #16a34a;
+  color: #166534;
+}
+
+.deactivateButton {
+  border: 1px solid #dc2626;
+  color: #b91c1c;
+}
+
+.statusButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .empty {
   text-align: center !important;
   padding: 30px !important;

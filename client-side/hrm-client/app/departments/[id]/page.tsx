@@ -7,6 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 import {
   deleteDepartment,
   getDepartmentById,
+  updateDepartmentStatus,
 } from "@/api-gateway/department.api";
 import type { DepartmentResponse } from "@/api-gateway/department.types";
 
@@ -22,7 +23,35 @@ export default function DepartmentDetailsPage() {
 
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
+  const [updatingStatus, setUpdatingStatus] = useState(false);
   const [error, setError] = useState("");
+
+  async function handleStatusChange() {
+    if (!department) return;
+
+    const activate = department.status !== "ACTIVE";
+    const action = activate ? "activate" : "deactivate";
+
+    if (!window.confirm(`Are you sure you want to ${action} "${department.name}"?`)) {
+      return;
+    }
+
+    try {
+      setUpdatingStatus(true);
+      setError("");
+
+      const updatedDepartment = await updateDepartmentStatus(
+        department.id,
+        activate
+      );
+      setDepartment(updatedDepartment);
+    } catch (err) {
+      console.error("Failed to update department status:", err);
+      setError("Unable to update department status.");
+    } finally {
+      setUpdatingStatus(false);
+    }
+  }
 
   async function handleDelete() {
     if (!department) return;
@@ -91,6 +120,18 @@ export default function DepartmentDetailsPage() {
             disabled={deleting}
           >
             {deleting ? "Deleting..." : "Delete Department"}
+          </button>
+          <button
+            type="button"
+            onClick={handleStatusChange}
+            className={styles.statusButton}
+            disabled={updatingStatus}
+          >
+            {updatingStatus
+              ? "Updating..."
+              : department.status === "ACTIVE"
+                ? "Deactivate Department"
+                : "Activate Department"}
           </button>
 
           <Link href="/departments">

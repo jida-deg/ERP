@@ -38,6 +38,21 @@
   cursor: not-allowed;
 }
 
+.statusButton {
+  padding: 8px 12px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  background: white;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.statusButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .card {
   max-width: 850px;
   background: white;
