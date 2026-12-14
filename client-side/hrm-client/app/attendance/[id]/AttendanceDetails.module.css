@@ -1,0 +1,51 @@
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+}
+
+.card div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card span {
+  color: #6b7280;
+}
+
+.card strong {
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: #dc2626;
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+}
