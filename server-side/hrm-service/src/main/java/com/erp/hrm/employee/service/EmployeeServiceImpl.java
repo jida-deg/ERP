@@ -1,6 +1,7 @@
 package com.erp.hrm.employee.service;
 
 import com.erp.hrm.common.exception.EmployeeNotFoundException;
+import com.erp.hrm.common.exception.DuplicateResourceException;
 import com.erp.hrm.employee.dto.EmployeeRequest;
 import com.erp.hrm.employee.dto.EmployeeResponse;
 import com.erp.hrm.employee.entity.Employee;
@@ -44,14 +45,14 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         // Business rule 1: Employee code must be unique
         if (employeeRepository.existsByEmployeeCode(request.employeeCode())) {
-            throw new IllegalArgumentException(
+            throw new DuplicateResourceException(
                     "Employee code already exists: " + request.employeeCode()
             );
         }
 
         // Business rule 2: Email must be unique
         if (employeeRepository.existsByEmail(request.email())) {
-            throw new IllegalArgumentException(
+            throw new DuplicateResourceException(
                     "Email already exists: " + request.email()
             );
         }

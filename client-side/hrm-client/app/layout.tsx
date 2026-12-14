@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import KeycloakProvider from "@/auth/KeycloakProvider";
 
 export const metadata: Metadata = {
   title: "ERP for HRM",
@@ -11,7 +12,12 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <KeycloakProvider>
+          {children}
+        </KeycloakProvider>
+
+      </body>
     </html>
   );
 }

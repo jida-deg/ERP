@@ -28,14 +28,16 @@
   font-weight: 500;
 }
 
-.field input {
+.field input,
+.field select {
   padding: 11px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 14px;
 }
 
-.field input:focus {
+.field input:focus,
+.field select:focus {
   outline: 2px solid #2563eb;
   border-color: transparent;
 }
@@ -48,6 +50,17 @@
   border-radius: 6px;
   cursor: pointer;
   grid-column: 1 / -1;
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.error {
+  color: #b91c1c;
+  grid-column: 1 / -1;
+  margin: 0;
 }
 
 @media (max-width: 600px) {

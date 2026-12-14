@@ -1,10 +1,12 @@
 package com.erp.hrm.employee.service;
 
 import static org.mockito.Mockito.any;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.erp.hrm.employee.dto.EmployeeRequest;
+import com.erp.hrm.common.exception.DuplicateResourceException;
 import com.erp.hrm.employee.entity.Employee;
 import com.erp.hrm.employee.entity.EmploymentType;
 import com.erp.hrm.employee.mapper.EmployeeMapper;
@@ -45,6 +47,28 @@ class EmployeeKafkaServiceTest {
 
         verify(employeeEventProducer)
                 .publishEmployeeRegistered(any(EmployeeRegisteredEvent.class));
+    }
+
+    @Test
+    void duplicateEmployeeCodeIsReportedAsConflict() {
+        when(employeeRepository.existsByEmployeeCode("EMP-001"))
+                .thenReturn(true);
+
+        assertThrows(
+                DuplicateResourceException.class,
+                () -> employeeService.registerEmployee(employeeRequest())
+        );
+    }
+
+    @Test
+    void duplicateEmailIsReportedAsConflict() {
+        when(employeeRepository.existsByEmail("ada@example.com"))
+                .thenReturn(true);
+
+        assertThrows(
+                DuplicateResourceException.class,
+                () -> employeeService.registerEmployee(employeeRequest())
+        );
     }
 
     @Test
