@@ -13,6 +13,7 @@ import {
   getDepartmentById,
   getDepartments,
   updateDepartment,
+  deleteDepartment,
   updateDepartmentStatus,
 } from "@/api-gateway/department.api";
 
@@ -33,6 +34,7 @@ export default function EditDepartmentPage() {
     useState<DepartmentResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
 
   const [formData, setFormData] = useState<DepartmentRequest>({
@@ -140,6 +142,29 @@ async function handleStatusChange() {
     setSaving(false);
   }
   }
+
+  async function handleDelete() {
+    if (!department) return;
+
+    const confirmed = window.confirm(
+      `Delete department "${department.name}"? This action cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    try {
+      setDeleting(true);
+      setError("");
+      await deleteDepartment(department.id);
+      router.push("/departments");
+      router.refresh();
+    } catch (err) {
+      console.error("Failed to delete department:", err);
+      setError("Unable to delete department.");
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   return (
     <section className={styles.container}>
       <div className={styles.header}>
@@ -227,6 +252,15 @@ async function handleStatusChange() {
           {department.status === "ACTIVE"
             ? "Deactivate Department"
             : "Activate Department"}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleDelete}
+          className={styles.deleteButton}
+          disabled={saving || deleting}
+        >
+          {deleting ? "Deleting..." : "Delete Department"}
         </button>
       </form>
     </section>

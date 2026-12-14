@@ -2,22 +2,49 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 
-import { getDepartmentById } from "@/api-gateway/department.api";
+import {
+  deleteDepartment,
+  getDepartmentById,
+} from "@/api-gateway/department.api";
 import type { DepartmentResponse } from "@/api-gateway/department.types";
 
 import styles from "./DepartmentDetails.module.css";
 
 export default function DepartmentDetailsPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const id = params.id;
 
   const [department, setDepartment] =
     useState<DepartmentResponse | null>(null);
 
   const [loading, setLoading] = useState(true);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
+
+  async function handleDelete() {
+    if (!department) return;
+
+    const confirmed = window.confirm(
+      `Delete department "${department.name}"? This action cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    try {
+      setDeleting(true);
+      setError("");
+      await deleteDepartment(department.id);
+      router.push("/departments");
+      router.refresh();
+    } catch (err) {
+      console.error("Failed to delete department:", err);
+      setError("Unable to delete department.");
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   useEffect(() => {
     async function loadDepartment() {
@@ -57,11 +84,22 @@ export default function DepartmentDetailsPage() {
             Edit Department
           </Link>
 
+          <button
+            type="button"
+            onClick={handleDelete}
+            className={styles.deleteButton}
+            disabled={deleting}
+          >
+            {deleting ? "Deleting..." : "Delete Department"}
+          </button>
+
           <Link href="/departments">
             Back to Departments
           </Link>
         </div>
       </div>
+
+      {error && <p className={styles.error}>{error}</p>}
 
       <div className={styles.card}>
         <div className={styles.detail}>

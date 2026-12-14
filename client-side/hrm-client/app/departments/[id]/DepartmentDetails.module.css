@@ -23,6 +23,21 @@
   text-decoration: none;
 }
 
+.deleteButton {
+  padding: 8px 12px;
+  border: 1px solid #dc2626;
+  border-radius: 6px;
+  background: white;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.deleteButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .card {
   max-width: 850px;
   background: white;
