@@ -53,10 +53,11 @@ export default function EmployeeForm() {
           setPositions(activePositions);
         }
       })
+      // we editbale
       .catch(() => {
         if (active) {
           setOptionsError(
-            "Departments and positions could not be loaded. You can still register without an assignment."
+            "Departments and positions could not be loaded.???? You can still register without an assignment?????."
           );
         }
       });
