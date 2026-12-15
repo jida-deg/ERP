@@ -60,6 +60,11 @@ export default function KeycloakProvider({
       .then((isAuthenticated) => {
         if (active) {
           setAuthenticated(isAuthenticated);
+          // if(isAuthenticated){
+          //   console.log("User authenticated:", isAuthenticated);
+          //   console.log("Access Token:", keycloak.token);
+          //   console.log("Token Parsed:", keycloak.tokenParsed);
+          // }
         }
       })
       .catch((error) => {

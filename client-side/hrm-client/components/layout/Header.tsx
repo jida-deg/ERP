@@ -1,6 +1,11 @@
+"use client";
+
+import { useAuth } from "@/auth/KeycloakProvider";
 import styles from "./Header.module.css";
 
 export default function Header() {
+  const { logout } = useAuth();
+
   return (
     <header className={styles.header}>
       <h2 className={styles.title}>
@@ -15,6 +20,14 @@ export default function Header() {
         <div className={styles.profile}>
           Administrator
         </div>
+
+        <button
+          type="button"
+          className={styles.logout}
+          onClick={logout}
+        >
+          Logout
+        </button>
       </div>
     </header>
   );

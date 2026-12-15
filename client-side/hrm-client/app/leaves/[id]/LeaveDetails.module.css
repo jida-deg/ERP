@@ -1,0 +1,103 @@
+.container {
+  padding: 24px;
+  max-width: 900px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.row span {
+  color: #6b7280;
+}
+
+.row strong {
+  text-align: right;
+}
+
+.status {
+  color: #2563eb;
+}
+
+.actions {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.actions textarea {
+  width: 100%;
+  min-height: 90px;
+  margin: 16px 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.buttons button,
+.backButton {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.buttons button:nth-child(1) {
+  background: #16a34a;
+  color: white;
+}
+
+.buttons button:nth-child(2) {
+  background: #dc2626;
+  color: white;
+}
+
+.buttons button:nth-child(3) {
+  background: #64748b;
+  color: white;
+}
+
+.buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.backButton {
+  margin-top: 20px;
+}
+
+.error {
+  color: #dc2626;
+  margin: 12px 0;
+}

@@ -30,6 +30,20 @@
   white-space: nowrap;
 }
 
+.logout {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #1e293b;
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.logout:hover {
+  background-color: #334155;
+}
+
 .profile {
   font-weight: 500;
   white-space: nowrap;

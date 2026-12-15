@@ -7,7 +7,7 @@ const navigation = [
   { name: "Departments", href: "/departments" },
   { name: "Positions", href: "/positions" },
   { name: "Attendance", href: "/attendance" },
-  { name: "Leave", href: "/leave" },
+  { name: "Leave", href: "/leaves" },
   { name: "Employment", href: "/employment" },
   { name: "Payroll", href: "/payroll" },
   { name: "Recruitment", href: "/recruitment" },
