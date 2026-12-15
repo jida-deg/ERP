@@ -1,0 +1,133 @@
+.container {
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.header p {
+  color: #777;
+}
+
+.addButton {
+  background: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filters select,
+.filters input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.clearButton {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.table th,
+.table td {
+  padding: 13px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.table th {
+  background: #f8fafc;
+}
+
+.table td small {
+  display: block;
+  color: #777;
+  margin-top: 4px;
+}
+
+.status {
+  padding: 5px 9px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.draft {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.terminated {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+.renewed {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.empty {
+  padding: 30px;
+  text-align: center;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,123 @@
+.container {
+  padding: 24px;
+  max-width: 1000px;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #64748b;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  background: white;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.field,
+.fieldFull {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.field label,
+.fieldFull label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.field input,
+.field select,
+.fieldFull textarea {
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+}
+
+.field input:focus,
+.field select:focus,
+.fieldFull textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.field input:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.fieldFull textarea {
+  resize: vertical;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.actions button,
+.cancelButton {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.actions button {
+  background: #2563eb;
+  color: white;
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancelButton {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.message {
+  padding: 24px;
+}
+
+.error {
+  color: #dc2626;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .fieldFull,
+  .actions {
+    grid-column: auto;
+  }
+}
