@@ -27,12 +27,15 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
     private static final Logger logger = LoggerFactory.getLogger(SecurityConfig.class);
+    private static final Set<String> HR_ROLES =
+            Set.of("HR_STAFF", "HR_MANAGER", "HR_ADMIN");
 
     @Value("${app.cors.allowed-origins}")
     private String allowedOrigins;
@@ -95,7 +98,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Read client roles from Keycloak and preserve scope authorities.
+    // Read application roles from Keycloak and preserve scope authorities.
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
         JwtGrantedAuthoritiesConverter scopeAuthoritiesConverter =
@@ -105,25 +108,14 @@ public class SecurityConfig {
             Collection<GrantedAuthority> authorities =
                     new ArrayList<>(scopeAuthoritiesConverter.convert(jwt));
 
+            Object realmRoles = jwt.getClaimAsMap("realm_access");
+            addHrRoles(realmRoles, authorities);
+
             Map<String, Object> resourceAccess = jwt.getClaimAsMap("resource_access");
             Object clientAccess = resourceAccess == null
                     ? null
                     : resourceAccess.get("hrm-service");
-            Object rolesObject = clientAccess instanceof Map<?, ?> clientClaims
-                    ? clientClaims.get("roles")
-                    : null;
-            logger.debug("Keycloak hrm-service client roles: {}", rolesObject);
-
-            if (rolesObject instanceof Collection<?> roles) {
-                for (Object role : roles) {
-                    if (role instanceof String roleName && !roleName.isBlank()) {
-                        String authority = roleName.startsWith("ROLE_")
-                                ? roleName
-                                : "ROLE_" + roleName;
-                        authorities.add(new SimpleGrantedAuthority(authority));
-                    }
-                }
-            }
+            addHrRoles(clientAccess, authorities);
 
             logger.debug("Spring authorities: {}", authorities);
             return authorities;
@@ -133,6 +125,30 @@ public class SecurityConfig {
                 new JwtAuthenticationConverter();
         converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
         return converter;
+    }
+
+    private static void addHrRoles(
+            Object accessClaims,
+            Collection<GrantedAuthority> authorities) {
+
+        if (!(accessClaims instanceof Map<?, ?> claims) ||
+                !(claims.get("roles") instanceof Collection<?> roles)) {
+            return;
+        }
+
+        for (Object role : roles) {
+            if (role instanceof String roleName) {
+                String normalizedRole = roleName.startsWith("ROLE_")
+                        ? roleName.substring("ROLE_".length())
+                        : roleName;
+
+                if (HR_ROLES.contains(normalizedRole)) {
+                    authorities.add(
+                            new SimpleGrantedAuthority("ROLE_" + normalizedRole)
+                    );
+                }
+            }
+        }
     }
 
     // Configure frontend access

@@ -7,6 +7,7 @@ import com.erp.hrm.common.response.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -47,5 +48,21 @@ class GlobalExceptionHandlerTest {
                 "A request parameter has an invalid value.",
                 response.getBody().message()
         );
+    }
+
+    @Test
+    void accessDeniedReturnsForbidden() {
+        GlobalExceptionHandler handler = new GlobalExceptionHandler();
+        HttpServletRequest request =
+                new MockHttpServletRequest("GET", "/api/v1/leaves/requests");
+
+        ResponseEntity<ErrorResponse> response =
+                handler.handleAccessDenied(
+                        new AccessDeniedException("Denied"),
+                        request
+                );
+
+        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
+        assertEquals("Access denied.", response.getBody().message());
     }
 }
