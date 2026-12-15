@@ -1,16 +1,21 @@
 .sidebar {
-  width: 250px;
+  width: 248px;
+  flex: 0 0 248px;
   min-height: 100vh;
-  background: #1e293b;
-  color: white;
-  padding: 24px 16px;
+  background: #20243a;
+  color: #f8fafc;
+  padding: 26px 14px 20px;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 26px;
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .sidebar h2 {
-  font-size: 22px;
+  padding: 0 10px;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
 }
 
 .nav {
@@ -20,15 +25,21 @@
 }
 
 .link {
-  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  color: #bac2d4;
   text-decoration: none;
-  padding: 12px;
-  border-radius: 6px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 550;
 }
 
 .link:hover {
-  background: #334155;
+  background: rgba(255, 255, 255, 0.07);
   color: white;
+  transform: translateX(2px);
 }
 
 @media (max-width: 1024px) {
@@ -42,4 +53,27 @@
   .sidebar {
     display: none;
   }
+}
+.subNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 15px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.subLink {
+  display: block;
+  padding: 9px 12px;
+  color: #b8c2cc;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.subLink:hover {
+  background-color: #344054;
+  color: white;
 }

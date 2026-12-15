@@ -10,7 +10,17 @@ const navigation = [
   { name: "Leave", href: "/leaves" },
   { name: "Employment", href: "/employment" },
   { name: "Payroll", href: "/payroll" },
-  { name: "Recruitment", href: "/recruitment" },
+
+  {
+    name: "Recruitment",
+    href: "/recruitment",
+    children: [
+      { name: "Job Vacancies", href: "/recruitment/vacancies" },
+      { name: "Candidates", href: "/recruitment/candidates" },
+      { name: "Applications", href: "/recruitment/applications" },
+      { name: "Interviews", href: "/recruitment/interviews" },
+    ],
+  },
 ];
 
 export default function Sidebar() {
@@ -20,13 +30,25 @@ export default function Sidebar() {
 
       <nav className={styles.nav}>
         {navigation.map((item) => (
-          <Link
-            key={item.name}
-            href={item.href}
-            className={styles.link}
-          >
-            {item.name}
-          </Link>
+          <div key={item.name}>
+            <Link href={item.href} className={styles.link}>
+              {item.name}
+            </Link>
+
+            {item.children && (
+              <div className={styles.subNav}>
+                {item.children.map((child) => (
+                  <Link
+                    key={child.name}
+                    href={child.href}
+                    className={styles.subLink}
+                  >
+                    {child.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         ))}
       </nav>
     </aside>
