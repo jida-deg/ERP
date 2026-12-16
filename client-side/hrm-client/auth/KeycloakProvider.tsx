@@ -12,8 +12,17 @@ import keycloak from "./keycloak";
 
 interface AuthContextType {
   authenticated: boolean;
+  roles: string[];
   logout: () => void;
 }
+
+const applicationRoles = [
+  "SYSTEM_ADMIN",
+  "HR_MANAGER",
+  "HR_ADMIN",
+  "HR_STAFF",
+  "EMPLOYEE",
+] as const;
 
 const AuthContext = createContext<AuthContextType | undefined>(
   undefined
@@ -50,6 +59,7 @@ export default function KeycloakProvider({
   children: ReactNode;
 }) {
   const [authenticated, setAuthenticated] = useState(false);
+  const [roles, setRoles] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -60,11 +70,17 @@ export default function KeycloakProvider({
       .then((isAuthenticated) => {
         if (active) {
           setAuthenticated(isAuthenticated);
-          // if(isAuthenticated){
-          //   console.log("User authenticated:", isAuthenticated);
-          //   console.log("Access Token:", keycloak.token);
-          //   console.log("Token Parsed:", keycloak.tokenParsed);
-          // }
+          if (isAuthenticated) {
+            setRoles(
+              applicationRoles.filter(
+                (role) =>
+                  keycloak.hasRealmRole(role) ||
+                  keycloak.hasRealmRole(`ROLE_${role}`) ||
+                  keycloak.hasResourceRole(role, "hrm-service") ||
+                  keycloak.hasResourceRole(`ROLE_${role}`, "hrm-service")
+              )
+            );
+          }
         }
       })
       .catch((error) => {
@@ -104,7 +120,7 @@ export default function KeycloakProvider({
   }
 
   return (
-    <AuthContext.Provider value={{ authenticated, logout }}>
+    <AuthContext.Provider value={{ authenticated, roles, logout }}>
       {children}
     </AuthContext.Provider>
   );

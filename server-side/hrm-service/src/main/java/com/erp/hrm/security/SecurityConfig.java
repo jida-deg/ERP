@@ -34,8 +34,14 @@ import java.util.Set;
 @EnableMethodSecurity
 public class SecurityConfig {
     private static final Logger logger = LoggerFactory.getLogger(SecurityConfig.class);
-    private static final Set<String> HR_ROLES =
-            Set.of("HR_STAFF", "HR_MANAGER", "HR_ADMIN");
+    private static final Set<String> APPLICATION_ROLES =
+            Set.of(
+                    "SYSTEM_ADMIN",
+                    "HR_STAFF",
+                    "HR_MANAGER",
+                    "HR_ADMIN",
+                    "EMPLOYEE"
+            );
 
     @Value("${app.cors.allowed-origins}")
     private String allowedOrigins;
@@ -61,6 +67,15 @@ public class SecurityConfig {
                         // Public welcome and health endpoints
                         .requestMatchers("/", "/actuator/health", "/actuator/health/**").permitAll()
 
+                        // Employee self-service endpoints resolve the employee from the token.
+                        .requestMatchers(
+                                "/api/v1/employees/me",
+                                "/api/v1/attendance/me",
+                                "/api/v1/attendance/me/**",
+                                "/api/v1/leaves/me/**"
+                        )
+                        .hasRole("EMPLOYEE")
+
                         // Employee read access
                         .requestMatchers(HttpMethod.GET, "/api/v1/employees/**")
                         .hasAnyRole("HR_STAFF", "HR_MANAGER", "HR_ADMIN")
@@ -83,7 +98,24 @@ public class SecurityConfig {
                         )
                         .hasRole("HR_ADMIN")
 
-                        // All other requests require authentication
+                        // HR operations are restricted to HR roles.
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/v1/departments/**",
+                                "/api/v1/positions/**",
+                                "/api/v1/recruitment/**"
+                        )
+                        .hasAnyRole("HR_STAFF", "HR_MANAGER", "HR_ADMIN")
+                        .requestMatchers(
+                                "/api/v1/departments/**",
+                                "/api/v1/positions/**",
+                                "/api/v1/recruitment/**"
+                        )
+                        .hasAnyRole("HR_MANAGER", "HR_ADMIN")
+                        .requestMatchers("/api/v1/**")
+                        .hasAnyRole("HR_STAFF", "HR_MANAGER", "HR_ADMIN")
+
+                        // All non-API requests still require authentication.
                         .anyRequest().authenticated()
                 )
 
@@ -109,13 +141,13 @@ public class SecurityConfig {
                     new ArrayList<>(scopeAuthoritiesConverter.convert(jwt));
 
             Object realmRoles = jwt.getClaimAsMap("realm_access");
-            addHrRoles(realmRoles, authorities);
+            addApplicationRoles(realmRoles, authorities);
 
             Map<String, Object> resourceAccess = jwt.getClaimAsMap("resource_access");
             Object clientAccess = resourceAccess == null
                     ? null
                     : resourceAccess.get("hrm-service");
-            addHrRoles(clientAccess, authorities);
+            addApplicationRoles(clientAccess, authorities);
 
             logger.debug("Spring authorities: {}", authorities);
             return authorities;
@@ -127,7 +159,7 @@ public class SecurityConfig {
         return converter;
     }
 
-    private static void addHrRoles(
+    private static void addApplicationRoles(
             Object accessClaims,
             Collection<GrantedAuthority> authorities) {
 
@@ -142,10 +174,13 @@ public class SecurityConfig {
                         ? roleName.substring("ROLE_".length())
                         : roleName;
 
-                if (HR_ROLES.contains(normalizedRole)) {
-                    authorities.add(
-                            new SimpleGrantedAuthority("ROLE_" + normalizedRole)
-                    );
+                if (APPLICATION_ROLES.contains(normalizedRole)) {
+                    authorities.add(new SimpleGrantedAuthority("ROLE_" + normalizedRole));
+                    if ("SYSTEM_ADMIN".equals(normalizedRole)) {
+                        authorities.add(new SimpleGrantedAuthority("ROLE_HR_ADMIN"));
+                        authorities.add(new SimpleGrantedAuthority("ROLE_HR_MANAGER"));
+                        authorities.add(new SimpleGrantedAuthority("ROLE_HR_STAFF"));
+                    }
                 }
             }
         }

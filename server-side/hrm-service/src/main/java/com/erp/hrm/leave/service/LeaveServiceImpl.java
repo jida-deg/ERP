@@ -352,8 +352,22 @@ public class LeaveServiceImpl implements LeaveService {
 
     @Override
     public void cancelLeaveRequest(UUID requestId) {
+        cancelLeaveRequest(requestId, null);
+    }
+
+    @Override
+    public void cancelEmployeeLeaveRequest(UUID requestId, UUID employeeId) {
+        cancelLeaveRequest(requestId, employeeId);
+    }
+
+    private void cancelLeaveRequest(UUID requestId, UUID employeeId) {
 
         LeaveRequest leaveRequest = findLeaveRequestById(requestId);
+
+        if (employeeId != null &&
+                !employeeId.equals(leaveRequest.getEmployee().getId())) {
+            throw new ResourceNotFoundException("Leave request not found.");
+        }
 
         if (leaveRequest.getStatus() != LeaveStatus.PENDING) {
             throw new IllegalArgumentException(

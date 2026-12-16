@@ -77,6 +77,10 @@ public class EmployeeMapper {
 
                 employee.getPositionId(),
 
+                employee.getKeycloakUserId(),
+
+                employee.getAccountStatus(),
+
                 employee.getCreatedAt(),
 
                 employee.getUpdatedAt()

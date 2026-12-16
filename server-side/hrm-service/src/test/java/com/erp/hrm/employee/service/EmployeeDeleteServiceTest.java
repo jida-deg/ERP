@@ -6,6 +6,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.erp.hrm.common.exception.EmployeeNotFoundException;
+import com.erp.hrm.employee.account.service.KeycloakAccountService;
 import com.erp.hrm.employee.entity.Employee;
 import com.erp.hrm.employee.entity.EmploymentStatus;
 import com.erp.hrm.kafka.event.employee.EmployeeStatusChangedEvent;
@@ -16,6 +17,7 @@ import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.ApplicationEventPublisher;
 import org.mockito.Mockito;
 
 class EmployeeDeleteServiceTest {
@@ -31,7 +33,9 @@ class EmployeeDeleteServiceTest {
         employeeService = new EmployeeServiceImpl(
                 employeeRepository,
                 new EmployeeMapper(),
-                employeeEventProducer
+                employeeEventProducer,
+                Mockito.mock(ApplicationEventPublisher.class),
+                Mockito.mock(KeycloakAccountService.class)
         );
     }
 

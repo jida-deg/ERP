@@ -3,6 +3,7 @@ package com.erp.hrm.leave.controller;
 import com.erp.hrm.leave.dto.*;
 import com.erp.hrm.leave.entity.LeaveStatus;
 import com.erp.hrm.leave.service.LeaveService;
+import com.erp.hrm.employee.service.AuthenticatedEmployeeService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,67 @@ import java.util.UUID;
 public class LeaveController {
 
     private final LeaveService leaveService;
+    private final AuthenticatedEmployeeService authenticatedEmployeeService;
+
+    @PostMapping("/me/requests")
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public ResponseEntity<LeaveRequestResponse> createOwnLeaveRequest(
+            @Valid @RequestBody SelfLeaveRequestCreateRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        UUID employeeId = authenticatedEmployeeService.getCurrentEmployeeId(jwt);
+        LeaveRequestCreateRequest selfRequest = new LeaveRequestCreateRequest(
+                employeeId,
+                request.leaveTypeId(),
+                request.startDate(),
+                request.endDate(),
+                request.reason()
+        );
+        LeaveRequestResponse response =
+                leaveService.createLeaveRequest(selfRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping("/me/requests")
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public ResponseEntity<List<LeaveRequestResponse>> getOwnLeaveRequests(
+            @AuthenticationPrincipal Jwt jwt) {
+
+        UUID employeeId = authenticatedEmployeeService.getCurrentEmployeeId(jwt);
+        return ResponseEntity.ok(
+                leaveService.getEmployeeLeaveRequests(employeeId)
+        );
+    }
+
+    @PatchMapping("/me/requests/{requestId}/cancel")
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public ResponseEntity<Void> cancelOwnLeaveRequest(
+            @PathVariable UUID requestId,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        UUID employeeId = authenticatedEmployeeService.getCurrentEmployeeId(jwt);
+        leaveService.cancelEmployeeLeaveRequest(requestId, employeeId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/me/balances")
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public ResponseEntity<List<LeaveBalanceResponse>> getOwnLeaveBalances(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestParam(required = false) Integer year) {
+
+        UUID employeeId = authenticatedEmployeeService.getCurrentEmployeeId(jwt);
+        int selectedYear = year != null ? year : Year.now().getValue();
+        return ResponseEntity.ok(
+                leaveService.getEmployeeLeaveBalances(employeeId, selectedYear)
+        );
+    }
+
+    @GetMapping("/me/types")
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public ResponseEntity<List<LeaveTypeResponse>> getLeaveTypesForEmployee() {
+        return ResponseEntity.ok(leaveService.getAllLeaveTypes());
+    }
 
     // Create a leave request
     @PostMapping("/requests")

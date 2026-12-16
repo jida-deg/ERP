@@ -48,4 +48,75 @@ class EmployeeEventProducerTest {
                 event
         );
     }
+
+    @Test
+    void publishesActivationDeactivationAndTerminationEvents() {
+        KafkaEventPublisher kafkaEventPublisher =
+                org.mockito.Mockito.mock(KafkaEventPublisher.class);
+        EmployeeEventProducer producer =
+                new EmployeeEventProducer(kafkaEventPublisher);
+        UUID employeeId = UUID.randomUUID();
+        EmployeeStatusChangedEvent activatedEvent = new EmployeeStatusChangedEvent(
+                UUID.randomUUID(),
+                employeeId,
+                "EMP-001",
+                EmploymentStatus.INACTIVE,
+                EmploymentStatus.ACTIVE,
+                Instant.now()
+        );
+        EmployeeStatusChangedEvent deactivatedEvent = new EmployeeStatusChangedEvent(
+                UUID.randomUUID(),
+                employeeId,
+                "EMP-001",
+                EmploymentStatus.ACTIVE,
+                EmploymentStatus.INACTIVE,
+                Instant.now()
+        );
+        EmployeeStatusChangedEvent terminatedEvent = new EmployeeStatusChangedEvent(
+                UUID.randomUUID(),
+                employeeId,
+                "EMP-001",
+                EmploymentStatus.ACTIVE,
+                EmploymentStatus.TERMINATED,
+                Instant.now()
+        );
+        CompletableFuture<SendResult<String, Object>> sendResult =
+                new CompletableFuture<>();
+
+        when(kafkaEventPublisher.publish(
+                "hrm.employee.activated",
+                employeeId,
+                activatedEvent
+        )).thenReturn(sendResult);
+        when(kafkaEventPublisher.publish(
+                "hrm.employee.deactivated",
+                employeeId,
+                deactivatedEvent
+        )).thenReturn(sendResult);
+        when(kafkaEventPublisher.publish(
+                "hrm.employee.terminated",
+                employeeId,
+                terminatedEvent
+        )).thenReturn(sendResult);
+
+        assertSame(sendResult, producer.publishEmployeeActivated(activatedEvent));
+        assertSame(sendResult, producer.publishEmployeeDeactivated(deactivatedEvent));
+        assertSame(sendResult, producer.publishEmployeeTerminated(terminatedEvent));
+
+        verify(kafkaEventPublisher).publish(
+                "hrm.employee.activated",
+                employeeId,
+                activatedEvent
+        );
+        verify(kafkaEventPublisher).publish(
+                "hrm.employee.deactivated",
+                employeeId,
+                deactivatedEvent
+        );
+        verify(kafkaEventPublisher).publish(
+                "hrm.employee.terminated",
+                employeeId,
+                terminatedEvent
+        );
+    }
 }

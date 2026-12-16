@@ -13,12 +13,17 @@ import org.springframework.security.oauth2.jwt.Jwt;
 class SecurityConfigTest {
 
     @Test
-    void mapsOnlyHrRolesFromRealmAndHrmServiceClientClaims() {
+    void mapsSupportedRolesAndExpandsSystemAdminFromRealmAndClientClaims() {
         Jwt jwt = Jwt.withTokenValue("token")
                 .header("alg", "none")
                 .subject("user-id")
                 .claim("realm_access", Map.of(
-                        "roles", List.of("HR_STAFF", "UNRELATED_ROLE")
+                        "roles", List.of(
+                                "HR_STAFF",
+                                "EMPLOYEE",
+                                "SYSTEM_ADMIN",
+                                "UNRELATED_ROLE"
+                        )
                 ))
                 .claim("resource_access", Map.of(
                         "hrm-service", Map.of(
@@ -37,7 +42,9 @@ class SecurityConfigTest {
 
         assertTrue(authorities.contains(new SimpleGrantedAuthority("ROLE_HR_STAFF")));
         assertTrue(authorities.contains(new SimpleGrantedAuthority("ROLE_HR_ADMIN")));
+        assertTrue(authorities.contains(new SimpleGrantedAuthority("ROLE_HR_MANAGER")));
+        assertTrue(authorities.contains(new SimpleGrantedAuthority("ROLE_SYSTEM_ADMIN")));
+        assertTrue(authorities.contains(new SimpleGrantedAuthority("ROLE_EMPLOYEE")));
         assertFalse(authorities.contains(new SimpleGrantedAuthority("ROLE_UNRELATED_ROLE")));
-        assertFalse(authorities.contains(new SimpleGrantedAuthority("ROLE_HR_MANAGER")));
     }
 }

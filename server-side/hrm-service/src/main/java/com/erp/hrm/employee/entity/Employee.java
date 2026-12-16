@@ -44,6 +44,13 @@ public class Employee extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private EmploymentType employmentType;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "account_status", nullable = false, length = 30)
+    private EmployeeAccountStatus accountStatus = EmployeeAccountStatus.NOT_CREATED;
+
+    @Column(name = "keycloak_user_id", unique = true, length = 255)
+    private String keycloakUserId;
+
     @Column(name = "department_id")
     private UUID departmentId;
 
@@ -141,5 +148,21 @@ public class Employee extends BaseEntity {
 
     public void setPositionId(UUID positionId) {
         this.positionId = positionId;
+    }
+
+    public EmployeeAccountStatus getAccountStatus() {
+        return accountStatus;
+    }
+
+    public void setAccountStatus(EmployeeAccountStatus accountStatus) {
+        this.accountStatus = accountStatus;
+    }
+
+    public String getKeycloakUserId() {
+        return keycloakUserId;
+    }
+
+    public void setKeycloakUserId(String keycloakUserId) {
+        this.keycloakUserId = keycloakUserId;
     }
 }

@@ -29,7 +29,8 @@ class EmployeeMapperTest {
                 LocalDate.of(2020, 1, 1),
                 EmploymentType.PERMANENT,
                 null,
-                null
+                null,
+                false
         );
 
         mapper.updateEntityFromRequest(request, employee);

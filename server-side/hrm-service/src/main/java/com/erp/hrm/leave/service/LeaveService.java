@@ -25,6 +25,8 @@ public interface LeaveService {
 
     void cancelLeaveRequest(UUID requestId);
 
+    void cancelEmployeeLeaveRequest(UUID requestId, UUID employeeId);
+
     // Leave balances
     List<LeaveBalanceResponse> getEmployeeLeaveBalances(
             UUID employeeId,

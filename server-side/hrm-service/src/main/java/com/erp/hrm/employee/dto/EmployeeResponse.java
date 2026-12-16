@@ -2,6 +2,7 @@ package com.erp.hrm.employee.dto;
 
 import com.erp.hrm.employee.entity.EmploymentStatus;
 import com.erp.hrm.employee.entity.EmploymentType;
+import com.erp.hrm.employee.entity.EmployeeAccountStatus;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -32,6 +33,10 @@ public record EmployeeResponse(
         UUID departmentId,
 
         UUID positionId,
+
+        String keycloakUserId,
+
+        EmployeeAccountStatus accountStatus,
 
         LocalDateTime createdAt,
 

@@ -50,7 +50,10 @@ public class EmployeeEventConsumer {
                         employeeEvent.employeeId()
                 );
             }
-            case "hrm.employee.status-changed" -> {
+            case "hrm.employee.status-changed",
+                    "hrm.employee.activated",
+                    "hrm.employee.deactivated",
+                    "hrm.employee.terminated" -> {
                 EmployeeStatusChangedEvent employeeEvent =
                         objectMapper.readValue(payload, EmployeeStatusChangedEvent.class);
                 yield new EventIdentity(

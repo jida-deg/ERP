@@ -53,7 +53,9 @@ public record EmployeeRequest(
 
         UUID departmentId,
 
-        UUID positionId
+        UUID positionId,
+
+        Boolean createAccount
 
 ) {
 }
