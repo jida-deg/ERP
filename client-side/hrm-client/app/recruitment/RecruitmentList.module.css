@@ -1,0 +1,212 @@
+.container {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 28px clamp(16px, 3vw, 32px);
+  color: var(--foreground, #172033);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--foreground, #172033);
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: var(--text-muted, #667085);
+  line-height: 1.5;
+}
+
+.primaryButton,
+.button {
+  display: inline-flex;
+  min-height: 42px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--primary, #5b5ce2);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+.primaryButton:hover,
+.button:hover {
+  background: var(--primary-hover, #4a4bc4);
+}
+
+.primaryButton:focus-visible,
+.button:focus-visible,
+.actionLink:focus-visible,
+.table td a:focus-visible {
+  outline: 3px solid rgb(91 92 226 / 28%);
+  outline-offset: 3px;
+}
+
+.tableWrapper,
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border, #e5eaf2);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgb(16 24 40 / 8%));
+}
+
+.table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border, #e5eaf2);
+  vertical-align: middle;
+}
+
+.table th {
+  background: var(--surface-muted, #f8fafc);
+  color: var(--text-muted, #667085);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table td {
+  color: var(--foreground, #172033);
+  font-size: 0.875rem;
+}
+
+.table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.table tbody tr:hover {
+  background: #fafaff;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table td:first-child {
+  font-weight: 600;
+}
+
+.table td a,
+.actionLink {
+  color: var(--primary, #5b5ce2);
+  font-size: 0.825rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.table td a:hover,
+.actionLink:hover {
+  text-decoration: underline;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft, #eef0ff);
+  color: var(--primary, #5b5ce2);
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status[data-status="published"],
+.status[data-status="accepted"],
+.status[data-status="shortlisted"],
+.status[data-status="completed"] {
+  background: #e7f8ef;
+  color: #087443;
+}
+
+.status[data-status="draft"],
+.status[data-status="submitted"],
+.status[data-status="scheduled"] {
+  background: #fff4d6;
+  color: #8a5a00;
+}
+
+.status[data-status="rejected"],
+.status[data-status="cancelled"] {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.status[data-status="closed"],
+.status[data-status="withdrawn"] {
+  background: #f2f4f7;
+  color: #475467;
+}
+
+.message {
+  width: min(calc(100% - 32px), 1280px);
+  margin: 24px auto;
+  padding: 24px;
+  border: 1px solid var(--border, #e5eaf2);
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface, #fff);
+  color: var(--text-muted, #667085);
+  text-align: center;
+}
+
+.error {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm, 8px);
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 22px 16px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .button,
+  .table tbody tr {
+    transition: none;
+  }
+}

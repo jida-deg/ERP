@@ -11,7 +11,7 @@ import {
 
 import type { JobVacancyResponse } from "@/api-gateway/recruitment.types";
 
-import styles from "../Recruitment.module.css";
+import styles from "./Recruitment.module.css";
 
 export default function VacanciesPage() {
   const [vacancies, setVacancies] = useState<JobVacancyResponse[]>([]);
@@ -111,7 +111,10 @@ export default function VacanciesPage() {
                   <td>{vacancy.numberOfPositions}</td>
                   <td>{vacancy.applicationDeadline}</td>
                   <td>
-                    <span className={styles.status}>
+                    <span
+                      className={styles.status}
+                      data-status={vacancy.status.toLowerCase()}
+                    >
                       {vacancy.status}
                     </span>
                   </td>
@@ -134,6 +137,7 @@ export default function VacanciesPage() {
 
                       {vacancy.status === "DRAFT" && (
                         <button
+                          className={styles.publishButton}
                           disabled={actionLoading === vacancy.id}
                           onClick={() =>
                             handleAction(vacancy.id, "publish")
@@ -145,6 +149,7 @@ export default function VacanciesPage() {
 
                       {vacancy.status === "PUBLISHED" && (
                         <button
+                          className={styles.closeButton}
                           disabled={actionLoading === vacancy.id}
                           onClick={() =>
                             handleAction(vacancy.id, "close")
@@ -156,6 +161,7 @@ export default function VacanciesPage() {
 
                       {["DRAFT", "PUBLISHED"].includes(vacancy.status) && (
                         <button
+                          className={styles.cancelButton}
                           disabled={actionLoading === vacancy.id}
                           onClick={() =>
                             handleAction(vacancy.id, "cancel")

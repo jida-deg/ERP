@@ -11,6 +11,11 @@ const navigation = [
   { name: "Employees", href: "/employees", roles: hrRoles },
   { name: "My Profile", href: "/employees/me", roles: ["EMPLOYEE"] },
   { name: "Departments", href: "/departments", roles: hrRoles },
+  {
+    name: "Leave Approvals",
+    href: "/leaves/approvals",
+    roles: ["HR_MANAGER", "HR_ADMIN"],
+  },
   { name: "Positions", href: "/positions", roles: hrRoles },
   { name: "Attendance", href: "/attendance", roles: hrRoles },
   { name: "My Attendance", href: "/attendance/me", roles: ["EMPLOYEE"] },

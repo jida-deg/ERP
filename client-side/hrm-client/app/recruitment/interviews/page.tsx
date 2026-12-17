@@ -15,7 +15,7 @@ import type {
   InterviewResponse,
 } from "@/api-gateway/recruitment.types";
 
-import styles from "../Recruitment.module.css";
+import styles from "../RecruitmentList.module.css";
 
 export default function InterviewsPage() {
   const [interviews, setInterviews] = useState<InterviewResponse[]>([]);
@@ -69,12 +69,16 @@ export default function InterviewsPage() {
         </Link>
       </div>
 
-      {loading && <p>Loading interviews...</p>}
+      {loading && (
+        <p className={styles.message} role="status">
+          Loading interviews...
+        </p>
+      )}
 
       {error && <p className={styles.error}>{error}</p>}
 
       {!loading && !error && interviews.length === 0 && (
-        <p>No interviews found.</p>
+        <p className={styles.message}>No interviews found.</p>
       )}
 
       {!loading && !error && interviews.length > 0 && (
@@ -103,11 +107,19 @@ export default function InterviewsPage() {
                     ).toLocaleString()}
                   </td>
                   <td>{interview.interviewType}</td>
-                  <td>{interview.status}</td>
+                  <td>
+                    <span
+                      className={styles.status}
+                      data-status={interview.status.toLowerCase()}
+                    >
+                      {interview.status}
+                    </span>
+                  </td>
                   <td>{interview.score ?? "Not evaluated"}</td>
                   <td>
                     <Link
                       href={`/recruitment/interviews/${interview.id}`}
+                      className={styles.actionLink}
                     >
                       View Details
                     </Link>

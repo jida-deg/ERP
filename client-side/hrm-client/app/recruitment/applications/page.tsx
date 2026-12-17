@@ -6,7 +6,7 @@ import Link from "next/link";
 import { getVacancies } from "@/api-gateway/recruitment.api";
 import type { JobVacancyResponse } from "@/api-gateway/recruitment.types";
 
-import styles from "../Recruitment.module.css";
+import styles from "../RecruitmentList.module.css";
 
 export default function ApplicationsPage() {
   const [vacancies, setVacancies] = useState<JobVacancyResponse[]>([]);
@@ -44,12 +44,16 @@ export default function ApplicationsPage() {
         </Link>
       </div>
 
-      {loading && <p>Loading vacancies...</p>}
+      {loading && (
+        <p className={styles.message} role="status">
+          Loading vacancies...
+        </p>
+      )}
 
       {error && <p className={styles.error}>{error}</p>}
 
       {!loading && !error && vacancies.length === 0 && (
-        <p>No vacancies available.</p>
+        <p className={styles.message}>No vacancies available.</p>
       )}
 
       {!loading && !error && vacancies.length > 0 && (
@@ -74,11 +78,19 @@ export default function ApplicationsPage() {
                   <td>{vacancy.title}</td>
                   <td>{vacancy.employmentType}</td>
                   <td>{vacancy.location}</td>
-                  <td>{vacancy.status}</td>
+                  <td>
+                    <span
+                      className={styles.status}
+                      data-status={vacancy.status.toLowerCase()}
+                    >
+                      {vacancy.status}
+                    </span>
+                  </td>
                   <td>{vacancy.applicationDeadline}</td>
                   <td>
                     <Link
                       href={`/recruitment/vacancies/${vacancy.id}/applications`}
+                      className={styles.actionLink}
                     >
                       View Applications
                     </Link>

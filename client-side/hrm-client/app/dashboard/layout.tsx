@@ -6,6 +6,7 @@ import styles from "./Dashboard.module.css";
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }
+export const instant = false
 
 export default function DashboardLayout(
   { children }: DashboardLayoutProps

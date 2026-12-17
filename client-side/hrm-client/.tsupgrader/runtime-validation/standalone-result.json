@@ -1,0 +1,231 @@
+{
+  "planHash": "11c65d762a17385392e2f7ec6facc9135c24ec9c0d8e8a2c293cecf098cc505a",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-17T18:00:17.5199705Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 31366,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\n\n\u003E hrm-client@0.1.0 test\n\u003E vitest run\n\n\n RUN  v5.1.2 /home/jida-degefa/Documents/ERP/client-side/hrm-client\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  20:59:12\n   Duration  1.02s (transform 57%, import 25%, tests 16%, worker 2%)\n\n",
+        "durationMs": 2867,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 6,
+          "testsPassed": 6,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "typescript-check",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 7292
+      },
+      {
+        "name": "lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\n\n\u003E hrm-client@0.1.0 lint\n\u003E eslint\n\n\n/home/jida-degefa/Documents/ERP/client-side/hrm-client/api-gateway/payroll.api.ts\n  10:3  warning  \u0027PayrollPeriodStatus\u0027 is defined but never used  @typescript-eslint/no-unused-vars\n\n/home/jida-degefa/Documents/ERP/client-side/hrm-client/app/employment/EmploymentPageClient.tsx\n  14:3  warning  \u0027ContractStatus\u0027 is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars\n  15:3  warning  \u0027ContractType\u0027 is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars\n  16:3  warning  \u0027EmploymentType\u0027 is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars\n  53:5  error    Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external syste\n\u2026[truncated]",
+        "durationMs": 15084
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\n\n\u003E hrm-client@0.1.0 build\n\u003E next build\n\n\u25B2 Next.js 16.5.1 (Turbopack)\n- Environments: .env.local\n\u2713 Running next.config.ts took 108ms\n- Cache Components enabled\n- Partial Prefetching enabled\n- Experiments (use with caution):\n  \u2713 agentFeedback\n  \u00B7 instantInsights\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 1902ms\n  Running TypeScript ...\n  Finished TypeScript in 21.2s ...\n  Collecting page data using 7 workers ...\n  Generating static pages using 7 workers (0/67) ...\n  Generating static pages using 7 workers (16/67) \n  Generating static pages using 7 workers (33/67) \n  Generating static pages using 7 workers (50/67) \n\u2713 Generating static pages using 7 workers (67/67) in 1800ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250C \u25CB /\n\u251C \u25CB /_not-found\n\u251C \u25CB /attendance\n\u251C   /attendance/[id]\n\u2502 \u2514 \u25D0 /attendance/[id]\n\u251C \u25CB /attendance/check-in\n\u251C \u25CB /attendance/check-out\n\u251C \u25CB /attendance/me\n\u251C \u25CB /dashboard\n\u251C \u25CB /departments\n\u251C   /departments/[id]\n\u2502 \u2514 \u25D0 /departments/[id]\n\u251C   /departments/[id]/edit\n\u2502 \u2514 \u25D0 /departments/[id]/edit\n\u251C \u25CB /departments/new\n\u251C \u25CB /employees\n\u251C \u25CB /employees/me\n\u251C \u25CB /employees/new\n\u251C \u25CB /employment\n\u251C   /employment/[id]\n\u2502 \u2514 \u25D0 /employment/[id]\n\u251C   /employment/[id]/edit\n\u2502 \u2514 \u25D0 /employment/[id]/edit\n\u251C   /employment/[id]/history\n\u2502 \u2514 \u25D0 /employment/[id]/history\n\u251C   /employment/employee/[employeeId]\n\u2502 \u2514 \u25D0 /employment/employee/[employeeId]\n\u251C   /employment/employee/[employeeId]/history\n\u2502 \u2514 \u25D0 /employment/employee/[employeeId]/history\n\u251C \u25CB /employment/new\n\u251C \u25CB /leaves\n\u251C   /leaves/[id]\n\u2502 \u2514 \u25D0 /leaves/[id]\n\u251C \u25CB /leaves/balances\n\u251C \u25CB /leaves/me\n\u251C \u25CB /leaves/new\n\u251C \u25CB /leaves/types\n\u251C \u25CB /leaves/types/new\n\u251C \u25CB /payroll\n\u251C \u25CB /payroll/approval\n\u251C \u25CB /payroll/assignments\n\u251C   /payroll/assignments/[id]\n\u2502 \u2514 \u25D0 /payroll/assignments/[id]\n\u251C \u25CB /payroll/assignments/effective\n\u251C \u25CB /payroll/assignments/new\n\u251C \u25CB /payroll/calculations\n\u251C \u25CB /payroll/periods\n\u251C   /payroll/periods/[id]\n\u2502 \u2514 \u25D0 /payroll/periods/[id]\n\u251C \u25CB /payroll/periods/new\n\u251C \u25CB /payroll/records\n\u251C   /payroll/records/[id]\n\u2502 \u2514 \u25D0 /payroll/records/[id]\n\u251C \u25CB /payroll/structures\n\u251C   /payroll/structures/[id]\n\u2502 \u2514 \u25D0 /payroll/structures/[id]\n\u251C   /payroll/structures/[id]/components\n\u2502 \u2514 \u25D0 /payroll/structures/[id]/components\n\u251C   /payroll/structures/[id]/edit\n\u2502 \u2514 \u25D0 /payroll/structures/[id]/edit\n\u251C \u25CB /payroll/structures/new\n\u251C \u25CB /positions\n\u251C   /positions/[id]\n\u2502 \u2514 \u25D0 /positions/[id]\n\u251C   /positions/[id]/edit\n\u2502 \u2514 \u25D0 /positions/[id]/edit\n\u251C \u25CB /positions/new\n\u251C \u25CB /recruitment\n\u251C   /recruitment/[id]/applications\n\u2502 \u2514 \u25D0 /recruitment/[id]/applications\n\u251C \u25CB /recruitment/applications\n\u251C   /recruitment/applications/[id]\n\u2502 \u2514 \u25D0 /recruitment/applications/[id]\n\u251C \u25CB /recruitment/applications/new\n\u251C \u25CB /recruitment/candidates\n\u251C   /recruitment/candidates/[id]\n\u2502 \u2514 \u25D0 /recruitment/candidates/[id]\n\u251C   /recruitment/candidates/[id]/applications\n\u2502 \u2514 \u25D0 /recruitment/candidates/[id]/applications\n\u251C \u25CB /recruitment/candidates/new\n\u251C \u25CB /recruitment/interviews\n\u251C   /recruitment/interviews/[id]\n\u2502 \u2514 \u25D0 /recruitment/interviews/[id]\n\u251C \u25CB /recruitment/interviews/new\n\u251C \u25CB /recruitment/vacancies\n\u251C   /recruitment/vacancies/[id]\n\u2502 \u2514 \u25D0 /recruitment/vacancies/[id]\n\u251C   /recruitment/vacancies/[id]/edit\n\u2502 \u2514 \u25D0 /recruitment/vacancies/[id]/edit\n\u2514 \u25CB /recruitment/vacancies/new\n\n\n\u25CB  (Static)             prerendered as static content\n\u25D0  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content\n\n",
+        "durationMs": 40562
+      },
+      {
+        "name": "home-route-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/app_globals_0yg4wg8plh8sv.css\u0022 data-precedence=\u0022next_static/chunks/app_globals_0yg4wg8plh8sv.css\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/_1anvha4rlo79g._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/_219uq1sj0q91c._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_keycloak-js_lib_keycloak-dpop_1e5yg7bh9tt-0.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_10tlvwp2lhqce._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/auth_1kt89blh2vz8b._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_20qkk927thyza._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Clink rel=\u0022preload\u0022 href=\u0022/_next/static/chunks/app_Home_module_0qhllj7tioz7z.css\u0022 as=\u0022style\u0022/\u003E\u003Ctitle\u003EERP for HRM\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Human Resource Management System\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv hidden=\u0022\u0022\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Cp\u003ELoading authentication...\u003C/p\u003E\u003Cscript id=\u0022_R_\u0022\u003Eself.__next_r=\u0022-O3EwS9VP5UScHIprg4Zc\u0022;var __nextHmrInitialVersion=\u0022114\u0022;;if(document.cookie.indexOf(\u0027next-instant-navigation-testing=\u0027)\u003E-1){self.__next_instant_test=fetch(location.pathname\u002B\u0027?_rsc=xhdorIanPcIpYSsE\u0027,{credentials:\u0027same-origin\u0027,headers:{\u0027rsc\u0027:\u00271\u0027,\u0027next-router-prefetch\u0027:\u00271\u0027,\u0027next-router-segment-prefetch\u0027:\u0027/_full\u0027}})}\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript\u003E(self.__next_f=self.__next_f||[]).push([0])\u003C/script\u003E\u003Cscript\u003Eself.__next_f.push([1,\u00228:\\\u0022[project]/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\\\u0022\\n9:\\\u0022/_next/static/chunks/node_modules_keycloak-js_lib_keycloak-dpop_1e5yg7bh9tt-0.js\\\u0022\\na:\\\u0022/_next/static/chunks/node_modules_10tlvwp2lhqce._.js\\\u0022\\nb:\\\u0022/_next/static/chunks/auth_1kt89blh2vz8b._.js\\\u0022\\nc:\\\u0022/_next/static/chunks/_219uq1sj0q91c._.js\\\u0022\\nd:I[\\\u0022$8\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022,\\\u0022$b\\\u0022,\\\u0022$c\\\u0022],\\\u0022SegmentViewNode\\\u0022]\\nf:\\\u0022$Sreact.fragment\\\u0022\\n23:\\\u0022[project]/auth/KeycloakProvider.tsx [app-client] (ecmascript)\\\u0022\\n24:I[\\\u0022$23\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022,\\\u0022$b\\\u0022,\\\u0022$c\\\u0022],\\\u0022default\\\u0022]\\n26:\\\u0022[project]/node_modules/next/dist/client/components/layout-router.js [app-client] (ecmascript)\\\u0022\\n27:I[\\\u0022$26\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022,\\\u0022$b\\\u0022,\\\u0022$c\\\u0022],\\\u0022default\\\u0022]\\n29:\\\u0022[project]/node_modules/next/dist/client/components/render-from-template-context.js [app-client] (ecmascript)\\\u0022\\n2a:I[\\\u0022$29\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022,\\\u0022$b\\\u0022,\\\u0022$c\\\u0022],\\\u0022default\\\u0022]\\n51:\\\u0022[project]/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)\\\u0022\\n52:\\\u0022/_next/static/chunks/node_modules_next_di\n\u2026[truncated]",
+        "durationMs": 1411
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "args": [
+          "ci"
+        ],
+        "cwd": "/home/jida-degefa/Documents/ERP/client-side/hrm-client",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/node",
+        "nodeVersion": "v26.13.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 263874,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "args": [
+          "test"
+        ],
+        "cwd": "/home/jida-degefa/Documents/ERP/client-side/hrm-client",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/node",
+        "nodeVersion": "v26.13.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 265254,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "typescript-check",
+        "resolvedExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npx",
+        "args": [
+          "tsc",
+          "--noEmit"
+        ],
+        "cwd": "/home/jida-degefa/Documents/ERP/client-side/hrm-client",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 265753,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "lint",
+        "resolvedExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "/home/jida-degefa/Documents/ERP/client-side/hrm-client",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/node",
+        "nodeVersion": "v26.13.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 265935,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "/home/jida-degefa/Documents/ERP/client-side/hrm-client",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/node",
+        "nodeVersion": "v26.13.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 266587,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-route-responds",
+        "resolvedExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--hostname",
+          "127.0.0.1"
+        ],
+        "cwd": "/home/jida-degefa/Documents/ERP/client-side/hrm-client",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/node",
+        "nodeVersion": "v26.13.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/home/jida-degefa/.nvm/versions/node/v26.13.0/bin/npm",
+        "packageManagerVersion": "11.20.0",
+        "cleanup": {
+          "RootProcessId": 268179,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

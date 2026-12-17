@@ -7,6 +7,7 @@ const statistics = [
   { title: "On Leave", value: "" },
   { title: "Open Vacancies", value: "" },
 ];
+export const instant = false
 
 export default function DashboardPage() {
   return (

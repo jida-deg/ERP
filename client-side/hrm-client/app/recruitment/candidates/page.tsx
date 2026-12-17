@@ -6,7 +6,7 @@ import Link from "next/link";
 import { getCandidates } from "@/api-gateway/recruitment.api";
 import type { CandidateResponse } from "@/api-gateway/recruitment.types";
 
-import styles from "../Recruitment.module.css";
+import styles from "../RecruitmentList.module.css";
 
 export default function CandidatesPage() {
   const [candidates, setCandidates] = useState<CandidateResponse[]>([]);
@@ -29,7 +29,11 @@ export default function CandidatesPage() {
   }, []);
 
   if (loading) {
-    return <p className={styles.message}>Loading candidates...</p>;
+    return (
+      <p className={styles.message} role="status">
+        Loading candidates...
+      </p>
+    );
   }
 
   return (
