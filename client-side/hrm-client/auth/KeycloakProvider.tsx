@@ -80,6 +80,7 @@ export default function KeycloakProvider({
                   keycloak.hasResourceRole(`ROLE_${role}`, "hrm-service")
               )
             );
+            console.log(isAuthenticated)
           }
         }
       })

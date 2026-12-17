@@ -4,7 +4,7 @@ import { useAuth } from "@/auth/KeycloakProvider";
 import styles from "./Header.module.css";
 
 export default function Header() {
-  const { logout } = useAuth();
+  const { logout, roles } = useAuth();
 
   return (
     <header className={styles.header}>
@@ -18,7 +18,7 @@ export default function Header() {
         </button>
 
         <div className={styles.profile}>
-          Administrator
+          {roles.join(", ") || "User"}
         </div>
 
         <button

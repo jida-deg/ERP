@@ -2,7 +2,6 @@ import Header from "@/components/layout/Header";
 import Sidebar from "@/components/layout/Sidebar";
 import styles from "./Dashboard.module.css";
 
-export const instant = false;
 
 interface DashboardLayoutProps {
   children: React.ReactNode;

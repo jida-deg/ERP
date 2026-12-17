@@ -6,4 +6,8 @@ const keycloak = new Keycloak({
   clientId: "hrm-frontend",
 });
 
+if (typeof window !== "undefined") {
+  (window as any).keycloak = keycloak;
+}
+
 export default keycloak;

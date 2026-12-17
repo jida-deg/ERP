@@ -160,31 +160,29 @@ public class SecurityConfig {
     }
 
     private static void addApplicationRoles(
-            Object accessClaims,
-            Collection<GrantedAuthority> authorities) {
+        Object accessClaims,
+        Collection<GrantedAuthority> authorities) {
 
-        if (!(accessClaims instanceof Map<?, ?> claims) ||
-                !(claims.get("roles") instanceof Collection<?> roles)) {
-            return;
-        }
+    if (!(accessClaims instanceof Map<?, ?> claims) ||
+            !(claims.get("roles") instanceof Collection<?> roles)) {
+        return;
+    }
 
-        for (Object role : roles) {
-            if (role instanceof String roleName) {
-                String normalizedRole = roleName.startsWith("ROLE_")
-                        ? roleName.substring("ROLE_".length())
-                        : roleName;
+    for (Object role : roles) {
+        if (role instanceof String roleName) {
 
-                if (APPLICATION_ROLES.contains(normalizedRole)) {
-                    authorities.add(new SimpleGrantedAuthority("ROLE_" + normalizedRole));
-                    if ("SYSTEM_ADMIN".equals(normalizedRole)) {
-                        authorities.add(new SimpleGrantedAuthority("ROLE_HR_ADMIN"));
-                        authorities.add(new SimpleGrantedAuthority("ROLE_HR_MANAGER"));
-                        authorities.add(new SimpleGrantedAuthority("ROLE_HR_STAFF"));
-                    }
-                }
+            String normalizedRole = roleName.startsWith("ROLE_")
+                    ? roleName.substring("ROLE_".length())
+                    : roleName;
+
+            if (APPLICATION_ROLES.contains(normalizedRole)) {
+                authorities.add(
+                        new SimpleGrantedAuthority("ROLE_" + normalizedRole)
+                );
             }
         }
     }
+}
 
     // Configure frontend access
     @Bean

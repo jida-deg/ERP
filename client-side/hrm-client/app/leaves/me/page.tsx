@@ -7,6 +7,7 @@ import type {
   LeaveRequestResponse,
   LeaveTypeResponse,
 } from "@/api-gateway/leave.types";
+import styles from "./MyLeave.module.css";
 
 export default function MyLeavePage() {
   const [requests, setRequests] = useState<LeaveRequestResponse[]>([]);
@@ -79,51 +80,136 @@ export default function MyLeavePage() {
   }
 
   return (
-    <main style={{ padding: 32 }}>
-      <h1>My Leave</h1>
-      {error && <p role="alert">{error}</p>}
-      {loading ? <p>Loading leave information...</p> : (
+    <main className={styles.page}>
+      <header className={styles.pageHeader}>
+        <p className={styles.eyebrow}>Self service</p>
+        <h1>My Leave</h1>
+        <p>Check your available leave and manage your requests.</p>
+      </header>
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      )}
+      {loading ? (
+        <div className={styles.stateCard} role="status">
+          Loading leave information...
+        </div>
+      ) : (
         <>
-          <h2>Balances</h2>
-          <ul>
-            {balances.map((balance) => (
-              <li key={balance.id}>
-                {balance.leaveTypeName}: {balance.remainingDays} days remaining
-              </li>
-            ))}
-            {balances.length === 0 && <li>No leave balances found.</li>}
-          </ul>
+          <section className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <div>
+                <h2>Leave balances</h2>
+                <p>Available days by leave type</p>
+              </div>
+            </div>
+            <div className={styles.balanceGrid}>
+              {balances.map((balance) => (
+                <article className={styles.balanceCard} key={balance.id}>
+                  <p>{balance.leaveTypeName}</p>
+                  <strong>{balance.remainingDays}</strong>
+                  <span>days remaining</span>
+                </article>
+              ))}
+              {balances.length === 0 && (
+                <p className={styles.emptyState}>No leave balances found.</p>
+              )}
+            </div>
+          </section>
 
-          <h2>Request leave</h2>
-          <form onSubmit={submitRequest} style={{ display: "grid", gap: 12, maxWidth: 400 }}>
-            <label>
-              Leave type
-              <select
-                required
-                value={leaveTypeId}
-                onChange={(event) => setLeaveTypeId(event.target.value)}
+          <section className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <div>
+                <h2>Request leave</h2>
+                <p>Submit a new leave request for approval.</p>
+              </div>
+            </div>
+            <form className={styles.form} onSubmit={submitRequest}>
+              <label>
+                Leave type
+                <select
+                  required
+                  value={leaveTypeId}
+                  onChange={(event) => setLeaveTypeId(event.target.value)}
+                >
+                  {types.map((type) => (
+                    <option key={type.id} value={type.id}>
+                      {type.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Start date
+                <input
+                  required
+                  type="date"
+                  value={startDate}
+                  onChange={(event) => setStartDate(event.target.value)}
+                />
+              </label>
+              <label>
+                End date
+                <input
+                  required
+                  type="date"
+                  value={endDate}
+                  onChange={(event) => setEndDate(event.target.value)}
+                />
+              </label>
+              <label>
+                Reason
+                <textarea
+                  required
+                  maxLength={1000}
+                  value={reason}
+                  onChange={(event) => setReason(event.target.value)}
+                />
+              </label>
+              <button
+                className={styles.primaryButton}
+                disabled={saving || types.length === 0}
               >
-                {types.map((type) => <option key={type.id} value={type.id}>{type.name}</option>)}
-              </select>
-            </label>
-            <label>Start date <input required type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} /></label>
-            <label>End date <input required type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} /></label>
-            <label>Reason <textarea required maxLength={1000} value={reason} onChange={(event) => setReason(event.target.value)} /></label>
-            <button disabled={saving || types.length === 0}>Submit request</button>
-          </form>
+                {saving ? "Submitting..." : "Submit request"}
+              </button>
+            </form>
+          </section>
 
-          <h2>My requests</h2>
-          <ul>
-            {requests.map((request) => (
-              <li key={request.id}>
-                {request.leaveTypeName}: {request.startDate} – {request.endDate} ({request.status})
-                {request.status === "PENDING" && (
-                  <button type="button" onClick={() => void cancelRequest(request.id)}>Cancel</button>
-                )}
-              </li>
-            ))}
-            {requests.length === 0 && <li>No leave requests yet.</li>}
-          </ul>
+          <section className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <div>
+                <h2>My requests</h2>
+                <p>Track the status of your submitted leave requests.</p>
+              </div>
+              <span className={styles.requestCount}>{requests.length} requests</span>
+            </div>
+            <ul className={styles.requestList}>
+              {requests.map((request) => (
+                <li className={styles.requestItem} key={request.id}>
+                  <div className={styles.requestInfo}>
+                    <strong>{request.leaveTypeName}</strong>
+                    <span>{request.startDate} – {request.endDate}</span>
+                  </div>
+                  <div className={styles.requestActions}>
+                    <span className={styles.status}>{request.status}</span>
+                    {request.status === "PENDING" && (
+                      <button
+                        className={styles.cancelButton}
+                        type="button"
+                        onClick={() => void cancelRequest(request.id)}
+                      >
+                        Cancel
+                      </button>
+                    )}
+                  </div>
+                </li>
+              ))}
+              {requests.length === 0 && (
+                <li className={styles.emptyState}>No leave requests yet.</li>
+              )}
+            </ul>
+          </section>
         </>
       )}
     </main>

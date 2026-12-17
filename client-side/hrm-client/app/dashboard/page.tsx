@@ -1,6 +1,5 @@
 import styles from "./Dashboard.module.css";
 
-export const instant = false;
 
 const statistics = [
   { title: "Total Employees", value: "" },

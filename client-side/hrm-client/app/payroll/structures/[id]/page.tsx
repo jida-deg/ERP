@@ -97,7 +97,7 @@ export default function SalaryStructureDetailsPage() {
         </p>
       </section>
 
-      <div style={{ marginTop: "20px" }}>
+      <div className={styles.actions}>
         <Link
           href={`/payroll/structures/${structure.id}/components`}
           className={styles.primaryButton}

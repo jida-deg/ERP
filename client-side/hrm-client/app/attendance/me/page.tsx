@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import apiClient from "@/api-gateway/axios";
 import type { AttendancePage } from "@/api-gateway/attendance.types";
+import styles from "./MyAttendance.module.css";
 
 export default function MyAttendancePage() {
   const [records, setRecords] = useState<AttendancePage["content"]>([]);
@@ -46,45 +47,90 @@ export default function MyAttendancePage() {
   }
 
   return (
-    <main style={{ padding: 32 }}>
-      <h1>My Attendance</h1>
-      <p>Record today&apos;s check-in or check-out and review your history.</p>
-      <label>
-        Note
-        <input
-          value={remarks}
-          maxLength={500}
-          onChange={(event) => setRemarks(event.target.value)}
-          style={{ display: "block", margin: "8px 0 16px", padding: 8, width: 320 }}
-        />
-      </label>
-      <div style={{ display: "flex", gap: 12 }}>
-        <button disabled={saving} onClick={() => void submitAttendance("check-in")}>
-          Check in
-        </button>
-        <button disabled={saving} onClick={() => void submitAttendance("check-out")}>
-          Check out
-        </button>
-      </div>
-      {error && <p role="alert">{error}</p>}
-      {loading ? <p>Loading attendance...</p> : (
-        <table style={{ marginTop: 24, borderCollapse: "collapse" }}>
-          <thead>
-            <tr><th>Date</th><th>Check in</th><th>Check out</th><th>Status</th></tr>
-          </thead>
-          <tbody>
-            {records.map((record) => (
-              <tr key={record.id}>
-                <td>{record.attendanceDate}</td>
-                <td>{record.checkIn ?? "-"}</td>
-                <td>{record.checkOut ?? "-"}</td>
-                <td>{record.status}</td>
-              </tr>
-            ))}
-            {records.length === 0 && <tr><td colSpan={4}>No attendance records yet.</td></tr>}
-          </tbody>
-        </table>
+    <main className={styles.page}>
+      <header className={styles.pageHeader}>
+        <p className={styles.eyebrow}>Self service</p>
+        <h1>My Attendance</h1>
+        <p>Record today&apos;s check-in or check-out and review your history.</p>
+      </header>
+
+      <section className={styles.actionCard} aria-label="Record attendance">
+        <label className={styles.noteField}>
+          Note
+          <input
+            value={remarks}
+            maxLength={500}
+            onChange={(event) => setRemarks(event.target.value)}
+            placeholder="Add an optional note"
+          />
+        </label>
+        <div className={styles.actions}>
+          <button
+            className={styles.primaryButton}
+            disabled={saving}
+            onClick={() => void submitAttendance("check-in")}
+          >
+            Check in
+          </button>
+          <button
+            className={styles.secondaryButton}
+            disabled={saving}
+            onClick={() => void submitAttendance("check-out")}
+          >
+            Check out
+          </button>
+        </div>
+      </section>
+
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
       )}
+
+      <section className={styles.historySection}>
+        <div className={styles.sectionHeader}>
+          <div>
+            <h2>Attendance history</h2>
+            <p>Your latest attendance records</p>
+          </div>
+          {!loading && (
+            <span className={styles.recordCount}>{records.length} records</span>
+          )}
+        </div>
+        {loading ? (
+          <div className={styles.emptyState} role="status">
+            Loading attendance...
+          </div>
+        ) : (
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
+              <thead>
+                <tr><th>Date</th><th>Check in</th><th>Check out</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                {records.map((record) => (
+                  <tr key={record.id}>
+                    <td>{record.attendanceDate}</td>
+                    <td>{record.checkIn ?? "-"}</td>
+                    <td>{record.checkOut ?? "-"}</td>
+                    <td>
+                      <span className={styles.status}>{record.status}</span>
+                    </td>
+                  </tr>
+                ))}
+                {records.length === 0 && (
+                  <tr>
+                    <td className={styles.emptyCell} colSpan={4}>
+                      No attendance records yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </main>
   );
 }

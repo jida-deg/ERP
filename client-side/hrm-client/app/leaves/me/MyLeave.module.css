@@ -1,0 +1,286 @@
+.page {
+  display: grid;
+  width: min(100%, 1100px);
+  gap: 24px;
+  margin: 0 auto;
+  padding: 8px 0 40px;
+}
+
+.pageHeader h1 {
+  margin: 4px 0 8px;
+  color: #172033;
+  font-size: clamp(26px, 4vw, 32px);
+  letter-spacing: -0.035em;
+}
+
+.pageHeader > p:last-child,
+.sectionHeader p {
+  color: #667085;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: #5b5ce2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section {
+  overflow: hidden;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.sectionHeader h2 {
+  margin-bottom: 5px;
+  color: #172033;
+  font-size: 18px;
+}
+
+.sectionHeader p {
+  font-size: 13px;
+}
+
+.balanceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  padding: 20px 24px 24px;
+}
+
+.balanceCard {
+  display: grid;
+  min-height: 142px;
+  align-content: start;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid #e8eafc;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #f8f8ff, #fff 80%);
+}
+
+.balanceCard p {
+  color: #667085;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.balanceCard strong {
+  color: #252665;
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+
+.balanceCard span {
+  color: #667085;
+  font-size: 12px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 820px;
+  padding: 24px;
+}
+
+.form label {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.form select,
+.form input,
+.form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d6deea;
+  border-radius: 8px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-weight: 400;
+}
+
+.form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form label:nth-of-type(4) {
+  grid-column: 1 / -1;
+}
+
+.primaryButton {
+  justify-self: start;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #5b5ce2;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #4a4bc4;
+}
+
+.primaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.requestCount {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f1f3ff;
+  color: #4a4bc4;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.requestList {
+  display: grid;
+  list-style: none;
+}
+
+.requestItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.requestItem:last-child {
+  border-bottom: 0;
+}
+
+.requestInfo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.requestInfo strong {
+  color: #172033;
+  font-size: 14px;
+}
+
+.requestInfo span {
+  color: #667085;
+  font-size: 13px;
+}
+
+.requestActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff7e6;
+  color: #9a6700;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.cancelButton {
+  padding: 7px 10px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  background: #fff;
+  color: #b91c1c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cancelButton:hover {
+  background: #fef2f2;
+}
+
+.error,
+.stateCard {
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+
+.error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  line-height: 1.6;
+}
+
+.stateCard {
+  border: 1px solid #e5eaf2;
+  background: #fff;
+  color: #667085;
+}
+
+.emptyState {
+  padding: 24px;
+  color: #667085;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    gap: 16px;
+  }
+
+  .sectionHeader,
+  .balanceGrid {
+    padding: 18px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .form label:nth-of-type(4) {
+    grid-column: auto;
+  }
+
+  .requestItem {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px 18px;
+  }
+
+  .requestActions {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
